@@ -17,6 +17,7 @@
 //   POST admin/member | admin/listing | admin/order | admin/report | admin/settings   (see _shared/admin.js)
 import { json, preflight, clean, currentUser, stripeApi, sessionSecret, mailTrouble } from '../../_shared/util.js';
 import { onHold } from '../../_shared/core.js';
+import { newsStats, sendNews } from '../../_shared/news.js';
 import { TOKEN_RE as PUSH_TOKEN } from '../../_shared/push.js';
 import {
   VAULT, CONDITIONS, TIERS, PHOTO_KINDS, REQUIRED_KINDS, increment, nowIso, isoIn, euro,
@@ -1610,6 +1611,18 @@ async function admListingAct({ request, env }) {
   const b = await body(request);
   return json(await listingAction(env, me, intParam(b.id), b));
 }
+// ShoeLab news: who has subscribed, what went out, and sending a new one
+async function admNews({ request, env }) {
+  await needAdmin(request, env);
+  return json(await newsStats(env), 200, { 'Cache-Control': 'no-store' });
+}
+async function admNewsSend({ request, env }) {
+  const me = await needAdmin(request, env);
+  const b = await body(request);
+  const r = await sendNews(env, me, { subject: b.subject, message: b.message, url: b.url, test: b.test === true });
+  if (r.status !== 200) fail(r.status, r.body.error, r.body.code);
+  return json(r.body);
+}
 const O_FILTERS = {
   open: "status IN ('awaiting_payment','paid','to_lab','in_lab','verified','shipped','disputed')",
   disputed: "status = 'disputed'", held: 'payout_hold = 1', delivered: "status = 'delivered'",
@@ -1765,6 +1778,8 @@ const ROUTES = {
   'GET admin/log': admLogRoute,
   'GET admin/settings': admSettings,
   'POST admin/settings': admSettingsSave,
+  'GET admin/news': admNews,
+  'POST admin/news': admNewsSend,
 };
 
 export async function onRequest(context) {

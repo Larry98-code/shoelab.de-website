@@ -1,4 +1,5 @@
 import { json, preflight, currentUser } from '../../_shared/util.js';
+import { newsOf } from '../../_shared/news.js';
 
 export async function onRequestOptions() {
   return preflight();
@@ -19,5 +20,7 @@ export async function onRequestGet(context) {
     if (row) full = row;
   } catch (e) { /* pre-migration: minimal profile */ }
 
-  return json({ user: Object.assign(full, { verified }) }, 200);
+  let news = null;
+  try { news = await newsOf(env, user.id); } catch (e) { /* pre-migration */ }
+  return json({ user: Object.assign(full, { verified, news }) }, 200);
 }

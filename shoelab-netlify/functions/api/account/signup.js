@@ -40,20 +40,22 @@ export async function onRequestPost(context) {
 
   const { salt, hash } = await hashPassword(password);
   const lang = requestLang(request);
+  // ShoeLab news: only when they ticked the box (never ticked in advance); it counts once the email is confirmed
+  const news = body.news === true ? 'pending' : null;
   const res = await env.DB.prepare(
-    'INSERT INTO users (name, email, pw_salt, pw_hash, lang) VALUES (?, ?, ?, ?, ?)'
-  ).bind(name, email, salt, hash, lang).run();
+    'INSERT INTO users (name, email, pw_salt, pw_hash, lang, news, news_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+  ).bind(name, email, salt, hash, lang, news, news ? new Date().toISOString() : null).run();
 
   const uid = res.meta.last_row_id;
   // the confirmation link brings them back to where they signed up
-  await sendVerification(env, { id: uid, name, email }, lang, body.next);
+  await sendVerification(env, { id: uid, name, email, news }, lang, body.next);
   const token = await signSession(
     { uid, iat: Date.now(), exp: Date.now() + 1000 * 60 * 60 * 24 * 30 },
     sessionSecret(env)
   );
 
   return json(
-    Object.assign({ user: { id: uid, name, email, verified: false } }, body.app === true ? { token } : {}),
+    Object.assign({ user: { id: uid, name, email, verified: false, news } }, body.app === true ? { token } : {}),
     200,
     // the app gets no cookie: a phone keeps cookies, and signing out of the app must really sign out
     body.app === true ? {} : { 'Set-Cookie': setCookie('shoelab_session', token) }

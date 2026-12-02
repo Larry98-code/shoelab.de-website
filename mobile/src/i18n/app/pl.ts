@@ -37,4 +37,6 @@ export default {
   camAllowT: 'Dostęp do aparatu', camAllowP: 'ShoeLab używa aparatu do fotografowania Twojej pary — z konturem dla każdego ujęcia. Twoje zdjęcia są wykorzystywane wyłącznie w Twoim ogłoszeniu.', camAllow: 'Zezwól na dostęp',
   offline: 'Brak połączenia — pokazujemy ostatnio pobrane dane.', retry: 'Spróbuj ponownie', pullRefresh: 'Pociągnij, aby odświeżyć',
   wesAsk: 'Zapytaj Wesleya', wesHello: 'Cześć, jestem Wesley, asystent AI w ShoeLab. Pytaj o czyszczenie, Vault, Legit Check albo swoje zamówienia — albo wyślij mi zdjęcie swojej pary, a powiem ci, jakiego zabiegu potrzebuje. Jeśli sprawa wymaga człowieka, przekażę ją specjaliście.', wesQPhoto: 'Jakiego zabiegu potrzebuje moja para?', wesQBook: 'Jak zarezerwować czyszczenie?', wesPhoto: 'Wyślij zdjęcie swojej pary', wesPhotoQ: 'Jakiego zabiegu potrzebuje ta para?', wesNew: 'Nowy czat', wesWaT: 'Napisz do zespołu na WhatsAppie', wesWaP: 'W pilnych sprawach zespół ShoeLab odpowie ci bezpośrednio.',
+  // ShoeLab news (the switch in Settings; the opt-in text itself is the Vault's newsOpt)
+  newsT: 'Newsy ShoeLab', newsP: 'Ponowne otwarcie, nowe usługi i oferty e-mailem.', newsPending: 'Potwierdź adres e-mail, a subskrypcja się rozpocznie.',
 } as Record<string, string>;

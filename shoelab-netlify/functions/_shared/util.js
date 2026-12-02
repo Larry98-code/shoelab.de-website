@@ -181,7 +181,7 @@ export async function currentUser(request, env) {
 // A send that does not go through is written down (and logged), so a missing
 // or wrong key shows up in /api/health and the lab console instead of
 // failing silently. Never lets the record itself break the request.
-async function mailFailed(env, to, subject, reason) {
+export async function mailFailed(env, to, subject, reason) {
   try { console.error('Email not sent (' + reason + '): ' + subject); } catch (e) { /* no console */ }
   if (!env.DB) return;
   try {
@@ -194,7 +194,7 @@ async function mailFailed(env, to, subject, reason) {
 
 // ...and so is the last one that did go out, so the warning ends by itself
 // as soon as email works again.
-async function mailSent(env) {
+export async function mailSent(env) {
   if (!env.DB) return;
   try {
     await ensureCore(env);
@@ -218,7 +218,7 @@ export async function mailTrouble(env) {
   return { failing, last, lastSent: ok ? ok.at : null };
 }
 
-export async function sendEmail(env, { to, subject, text, html, replyTo }) {
+export async function sendEmail(env, { to, subject, text, html, replyTo, headers }) {
   if (!env.RESEND_API_KEY) {
     await mailFailed(env, to, subject, 'RESEND_API_KEY is not set');
     return { skipped: 'no RESEND_API_KEY' };
@@ -237,6 +237,7 @@ export async function sendEmail(env, { to, subject, text, html, replyTo }) {
         subject,
         text,
         ...(html ? { html } : {}),
+        ...(headers ? { headers } : {}),
         // customers who hit reply reach the studio inbox, not the sending domain
         reply_to: replyTo || env.REPLY_TO || notifyAddress(env),
       }),

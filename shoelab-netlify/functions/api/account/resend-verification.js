@@ -2,6 +2,7 @@
 // one a minute.
 import { json, preflight, currentUser } from '../../_shared/util.js';
 import { sendVerification } from '../../_shared/verify.js';
+import { newsOf } from '../../_shared/news.js';
 
 export async function onRequestOptions() { return preflight(); }
 
@@ -16,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   }
   let next = '/vault-me.html';
   try { next = (await request.json()).next || next; } catch (e) { /* no body */ }
-  await sendVerification(env, me, me.lang, next);
+  await sendVerification(env, Object.assign({}, me, { news: await newsOf(env, me.id) }), me.lang, next);
   return json({ ok: true });
 }
 

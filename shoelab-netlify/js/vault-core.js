@@ -10,7 +10,7 @@
 (function (w, d) {
   'use strict';
 
-  var V = '10';   // bump together with the ?v= of the translation files
+  var V = '11';   // bump together with the ?v= of the translation files
   var I18N = w.SLV_I18N = w.SLV_I18N || {};
   var LANGS = [
     { c: 'en', n: 'English', f: '🇬🇧' }, { c: 'de', n: 'Deutsch', f: '🇩🇪' },
@@ -341,6 +341,8 @@
             '<input class="v-input" id="vaEmail" type="email" autocomplete="email" inputmode="email" maxlength="254"/></div>' +
           '<div class="v-field"><label class="v-label" for="vaPass"><span>' + esc(t('password')) + '</span><small data-only="up" hidden>' + esc(t('pwHint')) + '</small></label>' +
             '<input class="v-input" id="vaPass" type="password" autocomplete="current-password"/></div>' +
+          // ShoeLab news: an opt-in, never ticked in advance; it counts once the email is confirmed
+          '<label class="v-check v-news-opt" data-only="up" hidden><input type="checkbox" id="vaNews"/><span>' + esc(t('newsOpt')) + '</span></label>' +
           '<button class="v-btn block" type="submit" id="vaGo">' + esc(t('signIn')) + '</button>' +
           '<div class="v-msg" role="alert"></div>' +
           '<p class="v-note" style="text-align:center;margin-top:0.6rem;" data-only="in"><a class="v-link-btn" href="/account.html">' + esc(t('forgotPw')) + '</a></p>' +
@@ -377,7 +379,7 @@
       busy(go, true);
       api('/api/account/' + (mode === 'up' ? 'signup' : 'login'), {
         // the confirmation link brings a new member back to this very page
-        body: mode === 'up' ? { name: name, email: email, password: pass, next: here() } : { email: email, password: pass }
+        body: mode === 'up' ? { name: name, email: email, password: pass, news: m.$('#vaNews').checked, next: here() } : { email: email, password: pass }
       }).then(function (res) {
         if (!res.ok || !res.data.user) {
           busy(go, false);

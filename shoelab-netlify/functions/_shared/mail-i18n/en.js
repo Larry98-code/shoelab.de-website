@@ -9,6 +9,9 @@
 // Subject tags in [BRACKETS] stay English in every language (inbox filters).
 export default {
   _: {
+    // ShoeLab news (_shared/news.js): the line in the confirmation email, and every news email's footer
+    verifyNews: "You also asked for ShoeLab news. Confirming your email switches it on: we write when there is real news — like the date we reopen — and you can unsubscribe at any time.",
+    newsWhy: "You receive this email because you subscribed to ShoeLab news.", newsUnsub: "Unsubscribe",
     // the console's admin tools: the reasons we give (DSA Art. 17), reports (Art. 16)
     rs_counterfeit: 'Counterfeit or not authentic items', rs_misleading: 'A misleading listing: the item is not as described',
     rs_nonpayment: 'Not paying for items won or bought', rs_nonshipment: 'Not shipping items that were sold',
@@ -120,7 +123,7 @@ export default {
   /* ── account ──────────────────────────────────────────────────────── */
   verifyEmail: {
     s: 'Confirm your email address',
-    b: ['Hi {name},', 'Welcome to ShoeLab. Please confirm that this is your email address — it keeps your account safe and lets you bid, buy and sell in the ShoeLab Vault.',
+    b: ['Hi {name},', 'Welcome to ShoeLab. Please confirm that this is your email address — it keeps your account safe and lets you bid, buy and sell in the ShoeLab Vault.', '{newsLine}',
       'The link works for 7 days.', 'If you did not create an account, you can ignore this email.'],
     c: 'Confirm my email',
   },
@@ -537,4 +540,9 @@ export default {
     s: '[TEST] ShoeLab email check',
     b: ['This is a test from /api/health?testmail=1.', 'If you are reading it, emails from the website reach {to}.'],
   },
+
+  /* ── ShoeLab news ─────────────────────────────────────────────────── */
+  // the studio's own words ({subject}, {message}) inside the recipient's language
+  news: { s: '{subject}', b: ["Hi {name},", '{message}', '{signoff}'], c: "Learn more" },
+  newsWelcome: { s: "You're subscribed to ShoeLab news", b: ["Hi {name},", "Thank you — from now on you hear from us first when there is real news: the date we reopen, new treatments and what's new in the Vault. No spam, only what is worth an email.", "You can unsubscribe at any time, with the link at the bottom of every news email or in your account.", '{signoff}'], c: "Open my account" },
 };

@@ -2,6 +2,9 @@
 // Same keys, % blocks and {placeholders} as en.js; subject tags in [BRACKETS] stay English.
 export default {
   _: {
+    // ShoeLab news (_shared/news.js): the line in the confirmation email, and every news email's footer
+    verifyNews: "Prosisz też o newsy ShoeLab. Potwierdzenie adresu e-mail je włącza: napiszemy, gdy pojawią się prawdziwe nowości — na przykład data ponownego otwarcia. Zrezygnować możesz w każdej chwili.",
+    newsWhy: "Ta wiadomość trafia do Ciebie, bo ten adres jest zapisany na newsy ShoeLab.", newsUnsub: "Wypisz się",
     // the console's admin tools: the reasons we give (DSA Art. 17), reports (Art. 16)
     rs_counterfeit: 'Podrobione lub nieoryginalne przedmioty', rs_misleading: 'Ogłoszenie wprowadzające w błąd: przedmiot jest niezgodny z opisem',
     rs_nonpayment: 'Brak zapłaty za wygrane lub kupione przedmioty', rs_nonshipment: 'Brak wysyłki sprzedanych przedmiotów',
@@ -117,7 +120,7 @@ export default {
   /* ── account ──────────────────────────────────────────────────────── */
   verifyEmail: {
     s: 'Potwierdź swój adres e-mail',
-    b: ['Cześć, {name}!', 'Witamy w ShoeLab! Potwierdź, że to Twój adres e-mail — dzięki temu Twoje konto jest bezpieczne, a Ty możesz licytować, kupować i sprzedawać w ShoeLab Vault.',
+    b: ['Cześć, {name}!', 'Witamy w ShoeLab! Potwierdź, że to Twój adres e-mail — dzięki temu Twoje konto jest bezpieczne, a Ty możesz licytować, kupować i sprzedawać w ShoeLab Vault.', '{newsLine}',
       'Link jest ważny przez 7 dni.', 'Jeśli konto nie zostało założone przez Ciebie, możesz zignorować tę wiadomość.'],
     c: 'Potwierdź adres e-mail',
   },
@@ -534,4 +537,9 @@ export default {
     s: '[TEST] Test poczty ShoeLab',
     b: ['To jest wiadomość testowa z /api/health?testmail=1.', 'Skoro ją czytasz, e-maile ze strony docierają na adres {to}.'],
   },
+
+  /* ── ShoeLab news ─────────────────────────────────────────────────── */
+  // the studio's own words ({subject}, {message}) inside the recipient's language
+  news: { s: '{subject}', b: ["Cześć, {name}!", '{message}', '{signoff}'], c: "Dowiedz się więcej" },
+  newsWelcome: { s: "Newsy ShoeLab są włączone", b: ["Cześć, {name}!", "Dziękujemy! Od teraz dowiesz się jako pierwszy/pierwsza, gdy pojawią się prawdziwe nowości: data ponownego otwarcia, nowe zabiegi i nowości w Vault. Bez spamu, tylko to, co warte wiadomości.", "Zrezygnować możesz w każdej chwili — linkiem na dole każdej wiadomości z newsami albo na swoim koncie.", '{signoff}'], c: "Otwórz moje konto" },
 };

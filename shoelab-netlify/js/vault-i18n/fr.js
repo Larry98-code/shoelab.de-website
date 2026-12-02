@@ -731,5 +731,28 @@
   e_paused_trading: 'Le Vault est en pause pour un moment — réessaie plus tard.', e_paused_listings: 'Les nouvelles annonces sont en pause pour un moment — réessaie plus tard.',
   e_paused_signups: 'La création de comptes est en pause pour un moment — réessaie plus tard.', e_email_blocked: 'Cette adresse e-mail ne peut pas être utilisée pour un nouveau compte. Si tu penses que c’est une erreur, écris-nous.',
   // ShoeLab on hold (functions/_shared/core.js)
-  pausedHold: 'ShoeLab fait une courte pause : achat, vente et Legit Check sont suspendus. Nous revenons bientôt.', e_on_hold: 'ShoeLab fait une courte pause : ce n’est pas possible pour le moment. Nous revenons bientôt.'
+  pausedHold: 'ShoeLab fait une courte pause : achat, vente et Legit Check sont suspendus. Nous revenons bientôt.', e_on_hold: 'ShoeLab fait une courte pause : ce n’est pas possible pour le moment. Nous revenons bientôt.',
+  // ShoeLab news: the opt-in at sign-up and the console's News tab
+  newsOpt: 'Oui, je veux recevoir les actus ShoeLab par e-mail : réouverture, nouveaux services et offres. Désabonnement à tout moment.',
+  tabNews: 'Actus',
+  adNewsT: 'Actus ShoeLab',
+  adNewsP: 'Écris à tous les abonnés : par e-mail (salutation et signature dans leur langue) et en notification dans l’app. Ton texte part exactement comme tu l’écris.',
+  adNewsCount: '{n} abonnés · {p} en attente de confirmation · {o} désabonnés',
+  adNewsSubject: 'Objet',
+  adNewsSubjectPh: 'Par exemple : On rouvre lundi',
+  adNewsMsg: 'Message',
+  adNewsMsgPh: 'Que veux-tu leur dire ?',
+  adNewsUrl: 'Lien (facultatif)',
+  adNewsUrlPh: 'https://… ou /booking',
+  adNewsTest: 'M’envoyer un test',
+  adNewsSend: 'Envoyer à {n}',
+  adNewsConfirm: 'Ça part tout de suite à {n} personnes et ne peut pas être annulé. Envoyer ?',
+  adNewsTestSent: 'Test envoyé à {email}.',
+  adNewsSent: 'Envoyé à {n}.',
+  adNewsFailed: '{n} n’ont pas pu partir. L’alerte e-mail dans la console explique pourquoi.',
+  adNewsPast: 'Envois précédents',
+  adNewsNone: 'Rien d’envoyé pour l’instant.',
+  adNewsRow: 'E-mails : {n} · app : {p}',
+  e_news_empty: 'Écris d’abord un objet et un message.',
+  e_news_nobody: 'Personne ne s’est encore abonné.'
 };

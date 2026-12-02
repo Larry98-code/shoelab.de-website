@@ -579,6 +579,45 @@
     else go();
   }
 
+  /* ── ShoeLab news ───────────────────────────────────────────────────── */
+  // what is being written survives the redraws
+  var newsDraft = { subject: '', message: '', url: '' };
+  function newsHtml() {
+    var r = data.news;
+    if (!r) return loading();
+    var past = r.sent || [];
+    return '<section class="adm-ctl adm-news"><h3>' + S.ico('chat') + esc(t('adNewsT')) + '</h3><p class="v-note">' + esc(t('adNewsP')) + '</p>' +
+      '<p class="adm-news-count"><b>' + esc(S.num(r.subscribers)) + '</b> ' + esc(t('adNewsCount', { n: '', p: S.num(r.pending), o: S.num(r.unsubscribed) }).replace(/^\s*/, '')) + '</p>' +
+      '<label class="v-label" for="admNewsSubject">' + esc(t('adNewsSubject')) + '</label><input class="v-input" id="admNewsSubject" data-adm-news-f="subject" maxlength="140" value="' + esc(newsDraft.subject) + '" placeholder="' + esc(t('adNewsSubjectPh')) + '"/>' +
+      '<label class="v-label" for="admNewsMsg">' + esc(t('adNewsMsg')) + '</label><textarea class="v-textarea" id="admNewsMsg" data-adm-news-f="message" rows="7" maxlength="6000" placeholder="' + esc(t('adNewsMsgPh')) + '">' + esc(newsDraft.message) + '</textarea>' +
+      '<label class="v-label" for="admNewsUrl">' + esc(t('adNewsUrl')) + '</label><input class="v-input" id="admNewsUrl" data-adm-news-f="url" maxlength="300" inputmode="url" value="' + esc(newsDraft.url) + '" placeholder="' + esc(t('adNewsUrlPh')) + '"/>' +
+      '<div class="row"><button type="button" class="v-btn ghost" data-adm-news="test">' + esc(t('adNewsTest')) + '</button>' +
+        '<button type="button" class="v-btn gold" data-adm-news="send"' + (r.subscribers ? '' : ' disabled') + '>' + esc(t('adNewsSend', { n: S.num(r.subscribers) })) + '</button></div>' +
+      '<h4 class="adm-news-h">' + esc(t('adNewsPast')) + '</h4>' +
+      (past.length ? '<ul class="adm-log">' + past.map(function (x) {
+        return '<li><time>' + esc(S.fmtShort(x.created_at)) + '</time><span>' + esc(x.subject) + '<em>' + esc(t('adNewsRow', { n: S.num(x.sent), p: S.num(x.pushed) })) +
+          (x.failed ? ' · ' + esc(t('adNewsFailed', { n: S.num(x.failed) })) : '') + '</em></span></li>';
+      }).join('') + '</ul>' : '<p class="v-note">' + esc(t('adNewsNone')) + '</p>') + '</section>';
+  }
+  function sendNews(btn, test) {
+    var body = { subject: newsDraft.subject.trim(), message: newsDraft.message.trim(), url: newsDraft.url.trim(), test: test };
+    if (!body.subject || body.message.length < 10) { S.toast(t('e_news_empty'), 'bad'); return; }
+    var go = function () {
+      S.busy(btn, true);
+      post('admin/news', body).then(function (res) {
+        S.busy(btn, false);
+        if (!res.ok) { failed(res); return; }
+        var r = res.data;
+        if (test) { S.toast(t('adNewsTestSent', { email: (S.me() || {}).email || '' }), r.failed ? 'bad' : 'ok'); return; }
+        S.toast(r.failed ? t('adNewsFailed', { n: S.num(r.failed) }) : t('adNewsSent', { n: S.num(r.sent) }), r.failed ? 'bad' : 'ok');
+        newsDraft = { subject: '', message: '', url: '' };
+        data.news = null; draw(); load();
+      });
+    };
+    if (test) go();
+    else S.confirm(t('adNewsT'), t('adNewsConfirm', { n: S.num(data.news.subscribers) }), t('adNewsSend', { n: S.num(data.news.subscribers) }), false).then(function (y) { if (y) go(); });
+  }
+
   /* ── loading and drawing ────────────────────────────────────────────── */
   function qsOf(o) { return Object.keys(o).filter(function (k) { return o[k] !== '' && o[k] != null; }).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); }
   function load() {
@@ -591,6 +630,7 @@
     else if (tab === 'reports') get('admin/reports?' + qsOf(q.reports)).then(done('reports'));
     else if (tab === 'activity') get('admin/log?' + qsOf(q.log)).then(done('log'));
     else if (tab === 'controls') get('admin/settings').then(done('settings'));
+    else if (tab === 'news') get('admin/news').then(done('news'));
   }
   var renderOrderFn = null;
   function draw() {
@@ -599,7 +639,7 @@
     var caret = focus ? d.activeElement.selectionStart : 0;
     pane.innerHTML = tab === 'members' ? (memberId ? (data.member && data.member.id === memberId ? memberHtml(data.member) : loading()) : membersHtml())
       : tab === 'listings' ? listingsHtml() : tab === 'orders' ? ordersHtml(renderOrderFn)
-      : tab === 'reports' ? reportsHtml() : tab === 'activity' ? activityHtml() : tab === 'controls' ? controlsHtml() : '';
+      : tab === 'reports' ? reportsHtml() : tab === 'activity' ? activityHtml() : tab === 'controls' ? controlsHtml() : tab === 'news' ? newsHtml() : '';
     if (focus) {
       var inp = pane.querySelector('[data-adm-q="' + focus + '"]');
       if (inp) { inp.focus(); try { inp.setSelectionRange(caret, caret); } catch (e) {} }
@@ -629,7 +669,7 @@
   d.addEventListener('click', function (e) {
     var body = d.getElementById('labBody');
     if (!body || !body.contains(e.target)) return;
-    var el = e.target.closest('[data-adm-member],[data-adm-back],[data-adm-f],[data-adm-page],[data-adm-act],[data-adm-lmenu],[data-adm-order],[data-adm-order-open],[data-adm-rp],[data-adm-save],[data-adm-more]');
+    var el = e.target.closest('[data-adm-member],[data-adm-back],[data-adm-f],[data-adm-page],[data-adm-act],[data-adm-lmenu],[data-adm-order],[data-adm-order-open],[data-adm-rp],[data-adm-save],[data-adm-more],[data-adm-news]');
     if (!el) return;
     if (el.hasAttribute('data-adm-member')) { e.preventDefault(); go('members', el.getAttribute('data-adm-member')); return; }
     if (el.hasAttribute('data-adm-back')) { go('members'); return; }
@@ -648,9 +688,12 @@
     if (el.hasAttribute('data-adm-order-open')) { q.orders = { q: '#' + el.getAttribute('data-adm-order-open'), f: 'all', page: 1 }; data.orders = null; go('orders'); if (w.SLVLab && w.SLVLab.ordersAll) w.SLVLab.ordersAll(); return; }
     if (el.hasAttribute('data-adm-rp')) { decide(el, +el.getAttribute('data-id'), el.getAttribute('data-adm-rp')); return; }
     if (el.hasAttribute('data-adm-save')) { saveControls(el); return; }
+    if (el.hasAttribute('data-adm-news')) { sendNews(el, el.getAttribute('data-adm-news') === 'test'); return; }
     if (el.hasAttribute('data-adm-more')) { q.log.page++; get('admin/log?' + qsOf(q.log)).then(function (res) { if (res.ok) { data.log = { entries: data.log.entries.concat(res.data.entries), page: res.data.page }; draw(); } }); return; }
   });
   d.addEventListener('input', function (e) {
+    var nf = e.target && e.target.getAttribute && e.target.getAttribute('data-adm-news-f');
+    if (nf) { newsDraft[nf] = e.target.value; return; }
     var k = e.target && e.target.getAttribute && e.target.getAttribute('data-adm-q');
     if (!k) return;
     q[k].q = e.target.value; q[k].page = 1;
@@ -661,6 +704,6 @@
   w.SLVAdmin = {
     show: show, go: go, orderTools: orderTools, seeOrders: seeOrders, reload: load,
     member: function (id) { memberId = id ? +id : null; },
-    tabs: ['members', 'listings', 'reports', 'activity', 'controls']
+    tabs: ['members', 'listings', 'reports', 'activity', 'controls', 'news']
   };
 })(window, document);

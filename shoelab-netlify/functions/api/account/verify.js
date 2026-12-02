@@ -1,6 +1,7 @@
 // GET /api/account/verify?t=<token> — the link in the confirmation email.
 import { ensureCore } from '../../_shared/core.js';
 import { safeNext } from '../../_shared/verify.js';
+import { confirmPendingNews } from '../../_shared/news.js';
 
 function go(url) { return new Response(null, { status: 302, headers: { Location: url, 'Cache-Control': 'no-store' } }); }
 function withFlag(path, flag) {
@@ -17,5 +18,6 @@ export async function onRequestGet({ request, env }) {
   await env.DB.prepare('UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?')
     .bind(new Date().toISOString(), row.user_id).run();
   await env.DB.prepare("DELETE FROM email_tokens WHERE user_id = ? AND kind = 'verify'").bind(row.user_id).run();
+  await confirmPendingNews(env, row.user_id);   // a "yes" to ShoeLab news at sign-up counts from now on
   return go(withFlag(safeNext(row.next), '1'));
 }

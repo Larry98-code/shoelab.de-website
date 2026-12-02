@@ -2,6 +2,9 @@
 // Same keys, same paragraph order, same {placeholders}; en.js explains the format.
 export default {
   _: {
+    // ShoeLab news (_shared/news.js): the line in the confirmation email, and every news email's footer
+    verifyNews: "También pediste las novedades de ShoeLab. Al confirmar tu email se activan: te escribiremos cuando haya noticias de verdad, como la fecha de reapertura, y puedes darte de baja cuando quieras.",
+    newsWhy: "Recibes este correo porque te suscribiste a las novedades de ShoeLab.", newsUnsub: "Darse de baja",
     // the console's admin tools: the reasons we give (DSA Art. 17), reports (Art. 16)
     rs_counterfeit: 'Artículos falsificados o no auténticos', rs_misleading: 'Un anuncio engañoso: el artículo no es como se describe',
     rs_nonpayment: 'No pagar artículos ganados en subasta o comprados', rs_nonshipment: 'No enviar artículos que se han vendido',
@@ -117,7 +120,7 @@ export default {
   /* ── account ──────────────────────────────────────────────────────── */
   verifyEmail: {
     s: 'Confirma tu dirección de correo',
-    b: ['Hola, {name}:', 'Te damos la bienvenida a ShoeLab. Confirma que esta es tu dirección de correo: así tu cuenta está protegida y puedes pujar, comprar y vender en el ShoeLab Vault.',
+    b: ['Hola, {name}:', 'Te damos la bienvenida a ShoeLab. Confirma que esta es tu dirección de correo: así tu cuenta está protegida y puedes pujar, comprar y vender en el ShoeLab Vault.', '{newsLine}',
       'El enlace es válido durante 7 días.', 'Si no has creado ninguna cuenta, puedes ignorar este correo.'],
     c: 'Confirmar mi correo',
   },
@@ -534,4 +537,9 @@ export default {
     s: '[TEST] Prueba de correo de ShoeLab',
     b: ['Esto es una prueba enviada desde /api/health?testmail=1.', 'Si estás leyendo esto, los correos de la web llegan a {to}.'],
   },
+
+  /* ── ShoeLab news ─────────────────────────────────────────────────── */
+  // the studio's own words ({subject}, {message}) inside the recipient's language
+  news: { s: '{subject}', b: ["Hola, {name}:", '{message}', '{signoff}'], c: "Más información" },
+  newsWelcome: { s: "Ya recibes las novedades de ShoeLab", b: ["Hola, {name}:", "¡Gracias! A partir de ahora te enterarás primero de las noticias de verdad: la fecha de reapertura, los nuevos tratamientos y lo nuevo del Vault. Sin spam, solo lo que merece un correo.", "Puedes darte de baja cuando quieras, con el enlace al final de cada correo de novedades o en tu cuenta.", '{signoff}'], c: "Abrir mi cuenta" },
 };

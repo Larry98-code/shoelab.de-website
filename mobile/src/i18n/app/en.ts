@@ -38,4 +38,6 @@ export default {
   camAllowT: 'Allow the camera', camAllowP: 'ShoeLab uses the camera to photograph your pair, with an outline for each shot. Your photos are only used for your listing.', camAllow: 'Allow camera',
   offline: 'No connection — showing what we have.', retry: 'Try again', pullRefresh: 'Pull to refresh',
   wesAsk: 'Ask Wesley', wesHello: 'Hi, I’m Wesley, ShoeLab’s AI assistant. Ask me about cleanings, the Vault, the Legit Check or your orders — or send me a photo of your pair and I’ll tell you which treatment it needs. If something needs a person, I pass it to a specialist.', wesQPhoto: 'Which treatment does my pair need?', wesQBook: 'How do I book a cleaning?', wesPhoto: 'Send a photo of your pair', wesPhotoQ: 'Which treatment does this pair need?', wesNew: 'New chat', wesWaT: 'Chat with the team on WhatsApp', wesWaP: 'For urgent help, the ShoeLab team answers you directly.',
+  // ShoeLab news (the switch in Settings; the opt-in text itself is the Vault's newsOpt)
+  newsT: 'ShoeLab news', newsP: 'Reopening dates, new services and offers by email.', newsPending: 'Confirm your email address and it starts.',
 };

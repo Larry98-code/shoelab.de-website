@@ -17,7 +17,7 @@ export default function AuthScreen() {
   const p = useLocalSearchParams<{ mode?: string; why?: string }>();
   const [mode, setMode] = useState<'in' | 'up'>(p.mode === 'up' ? 'up' : 'in');
   const why = p.why && t(p.why) !== p.why ? t(p.why) : '';
-  const [name, setName] = useState(''), [email, setEmail] = useState(''), [pw, setPw] = useState('');
+  const [name, setName] = useState(''), [email, setEmail] = useState(''), [pw, setPw] = useState(''), [news, setNews] = useState(false);
   const [busy, setBusy] = useState(false), [msg, setMsg] = useState(''), [note, setNote] = useState('');
   const go = async () => {
     setMsg('');
@@ -25,7 +25,7 @@ export default function AuthScreen() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setMsg(t('e_email'));
     if (mode === 'up' ? pw.length < 8 : !pw) return setMsg(t(mode === 'up' ? 'e_pwShort' : 'e_pw'));
     setBusy(true);
-    const r = mode === 'up' ? await signUp(name.trim(), email.trim(), pw) : await signIn(email.trim(), pw);
+    const r = mode === 'up' ? await signUp(name.trim(), email.trim(), pw, news) : await signIn(email.trim(), pw);
     setBusy(false);
     // back to where they were; from the welcome screen, into the app
     if (r.ok) { tap('success'); if (router.canDismiss()) router.dismiss(); else router.replace('/'); return; }
@@ -58,6 +58,12 @@ export default function AuthScreen() {
           {mode === 'up' ? <Field icon="user" label={t('authName')} value={name} onChange={setName} auto="name" /> : null}
           <Field icon="mail" label={t('email')} value={email} onChange={setEmail} auto="email" keyboard="email-address" />
           <Field icon="lock" label={t('password')} value={pw} onChange={setPw} auto={mode === 'up' ? 'new-password' : 'password'} secure onSubmit={go} />
+          {mode === 'up' ? (
+            <Pressable onPress={() => { tap('select'); setNews(!news); }} style={s.check} accessibilityRole="checkbox" accessibilityState={{ checked: news }} hitSlop={6}>
+              <View style={[s.checkBox, news && s.checkBoxOn]}>{news ? <Icon name="check" size={14} color="#fff" stroke={2.6} /> : null}</View>
+              <Text style={s.checkText}>{t('newsOpt')}</Text>
+            </Pressable>
+          ) : null}
         </Appear>
         {msg ? <Text style={s.msg} accessibilityRole="alert">{msg}</Text> : null}
         {note ? <Text style={[s.msg, { color: '#6ee7a0' }]}>{note}</Text> : null}
@@ -116,4 +122,8 @@ const s = StyleSheet.create({
   link: { fontFamily: F.semibold, fontSize: 13, color: C.goldHi, textAlign: 'center' },
   switch: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginTop: S.xxl, flexWrap: 'wrap' },
   switchQ: { fontFamily: F.regular, fontSize: 13, color: C.muted2 },
+  check: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginTop: 2, marginBottom: S.md },
+  checkBox: { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: C.borderHi, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+  checkBoxOn: { backgroundColor: C.red, borderColor: C.red },
+  checkText: { flex: 1, fontFamily: F.regular, fontSize: 13.5, lineHeight: 19.5, color: C.muted },
 });

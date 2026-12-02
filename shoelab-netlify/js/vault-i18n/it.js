@@ -731,5 +731,28 @@
   e_paused_trading: 'Il Vault è in pausa per un momento: riprova più tardi.', e_paused_listings: 'I nuovi annunci sono in pausa per un momento: riprova più tardi.',
   e_paused_signups: 'I nuovi account sono in pausa per un momento: riprova più tardi.', e_email_blocked: 'Questo indirizzo email non può essere usato per un nuovo account. Se pensi che sia un errore, scrivici.',
   // ShoeLab on hold (functions/_shared/core.js)
-  pausedHold: 'ShoeLab si prende una breve pausa: acquisti, vendite e Legit Check sono sospesi. Torniamo presto.', e_on_hold: 'ShoeLab si prende una breve pausa, quindi al momento non è possibile. Torniamo presto.'
+  pausedHold: 'ShoeLab si prende una breve pausa: acquisti, vendite e Legit Check sono sospesi. Torniamo presto.', e_on_hold: 'ShoeLab si prende una breve pausa, quindi al momento non è possibile. Torniamo presto.',
+  // ShoeLab news: the opt-in at sign-up and the console's News tab
+  newsOpt: 'Sì, voglio ricevere le news di ShoeLab via email: riapertura, nuovi servizi e offerte. Disiscrizione in qualsiasi momento.',
+  tabNews: 'News',
+  adNewsT: 'News di ShoeLab',
+  adNewsP: 'Scrivi a tutti gli iscritti: via email (saluto e firma nella loro lingua) e come notifica nell’app. Il tuo testo parte esattamente come lo scrivi.',
+  adNewsCount: '{n} iscritti · {p} in attesa di conferma · {o} disiscritti',
+  adNewsSubject: 'Oggetto',
+  adNewsSubjectPh: 'Per esempio: Riapriamo lunedì',
+  adNewsMsg: 'Messaggio',
+  adNewsMsgPh: 'Cosa vuoi dire loro?',
+  adNewsUrl: 'Link (facoltativo)',
+  adNewsUrlPh: 'https://… o /booking',
+  adNewsTest: 'Invia un test a me',
+  adNewsSend: 'Invia a {n}',
+  adNewsConfirm: 'Parte subito a {n} persone e non si può annullare. Inviare?',
+  adNewsTestSent: 'Test inviato a {email}.',
+  adNewsSent: 'Inviato a {n}.',
+  adNewsFailed: '{n} non sono partiti. L’avviso email nella console spiega perché.',
+  adNewsPast: 'Inviati in precedenza',
+  adNewsNone: 'Ancora niente inviato.',
+  adNewsRow: 'Email: {n} · app: {p}',
+  e_news_empty: 'Scrivi prima un oggetto e un messaggio.',
+  e_news_nobody: 'Ancora nessun iscritto.'
 };

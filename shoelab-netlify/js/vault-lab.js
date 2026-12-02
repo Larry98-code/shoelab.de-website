@@ -11,8 +11,8 @@
   var S = w.SLV, t = S.t, esc = S.esc, money = S.money;
   var $ = function (id) { return d.getElementById(id); };
   // tabs by address: #orders, #members/12 (a member's page), …
-  var TABS = ['review', 'legit', 'orders', 'support', 'reviews', 'members', 'listings', 'reports', 'activity', 'controls'];
-  var ADMIN_TABS = ['members', 'listings', 'reports', 'activity', 'controls'];
+  var TABS = ['review', 'legit', 'orders', 'support', 'reviews', 'members', 'listings', 'reports', 'activity', 'controls', 'news'];
+  var ADMIN_TABS = ['members', 'listings', 'reports', 'activity', 'controls', 'news'];
   function fromHash() {
     var h = (w.location.hash || '').slice(1).split('/');
     return { tab: TABS.indexOf(h[0]) !== -1 ? h[0] : null, id: h[1] ? +h[1] : null };
@@ -479,7 +479,7 @@
         tb('reviews', t('tabReviews'), rv ? rv.pending.length + rv.stats.newIdeas : 0) +
         (w.SLVAdmin ? tb('reports', t('tabReports'), s.reports || 0) : '') +
         (w.SLVAdmin && isAdmin() ? '<span class="v-tabs-sep" aria-hidden="true"></span>' + tb('members', t('tabMembers'), 0) + tb('listings', t('tabListings'), 0) +
-          tb('activity', t('tabActivity'), 0) + tb('controls', t('tabControls'), 0) : '') + '</div>';
+          tb('activity', t('tabActivity'), 0) + tb('controls', t('tabControls'), 0) + tb('news', t('tabNews'), 0) : '') + '</div>';
     // an admin view draws itself (SLVAdmin); the minute refresh only updates the numbers above
     if (adminView()) {
       var view = tab + (tab === 'members' ? '/' + (fromHash().id || '') : '');

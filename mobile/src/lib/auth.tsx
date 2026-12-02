@@ -16,7 +16,7 @@ type Ctx = {
   inside: boolean; setGuest: (on: boolean) => void;
   reload: () => Promise<void>;
   signIn: (email: string, password: string) => Promise<Res>;
-  signUp: (name: string, email: string, password: string) => Promise<Res>;
+  signUp: (name: string, email: string, password: string, news?: boolean) => Promise<Res>;
   signOut: () => Promise<void>;
   deleteAccount: (password: string) => Promise<Res>;
   setBioLock: (on: boolean) => Promise<boolean>;
@@ -63,8 +63,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return r;
   }, [reload]);
   const signIn = useCallback((email: string, password: string) => api('/api/account/login', { body: { email, password, app: true } }).then(keep), [keep]);
-  const signUp = useCallback((name: string, email: string, password: string) =>
-    api('/api/account/signup', { body: { name, email, password, app: true, next: '/vault-me.html' } }).then(keep), [keep]);
+  // news: the ShoeLab news opt-in (never ticked in advance; it starts once the email is confirmed)
+  const signUp = useCallback((name: string, email: string, password: string, news = false) =>
+    api('/api/account/signup', { body: { name, email, password, news, app: true, next: '/vault-me.html' } }).then(keep), [keep]);
   const signOut = useCallback(async () => {
     const push = await store.get('pushToken');
     if (push) await market('push/unregister', { body: { token: push } });

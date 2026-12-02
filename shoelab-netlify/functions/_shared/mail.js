@@ -136,6 +136,8 @@ export function renderMail(lang, key, params, opts) {
   text.push('--');
   if (links.length) text.push(words.readIn + '\n' + links.map((x) => LANG_NAMES[x.l] + ': ' + x.url).join('\n'));
   text.push(footerLine + '\n' + site);
+  // ShoeLab news: why this arrived, and the way out
+  if (opts.unsub) text.push(words.newsWhy + '\n' + words.newsUnsub + ': ' + opts.unsub);
 
   const brand = '<span style="font-family:Impact,\'Arial Black\',sans-serif;font-size:22px;letter-spacing:.08em;color:#ffffff;">SHOE<span style="color:#CC1111;">LAB</span>' +
     (opts.vault ? ' <span style="color:#d4af37;">VAULT</span>' : '') + '</span>';
@@ -151,6 +153,7 @@ export function renderMail(lang, key, params, opts) {
     '<tr><td style="background:#080808;padding:20px 28px;">' + brand + '</td></tr>' +
     '<tr><td style="padding:28px 28px 8px;color:#18181b;font-size:15px;line-height:1.6;">' + html.join('') + button + '</td></tr>' +
     '<tr><td style="padding:18px 28px 22px;background:#fafafa;border-top:1px solid #f0f0f0;color:#71717a;font-size:12px;line-height:1.6;">' +
+      (opts.unsub ? '<p style="margin:0 0 12px;">' + esc(words.newsWhy) + ' <a href="' + esc(opts.unsub) + '" style="color:#71717a;text-decoration:underline;">' + esc(words.newsUnsub) + '</a></p>' : '') +
       langBar + esc(footerLine) + '<br><a href="' + esc(site) + '" style="color:#71717a;">' + esc(site.replace(/^https?:\/\//, '')) + '</a>' +
       ' &nbsp;·&nbsp; <a href="' + esc(site) + '/impressum.html" style="color:#71717a;">Impressum</a>' +
       ' &nbsp;·&nbsp; <a href="' + esc(site) + '/datenschutz.html" style="color:#71717a;">Datenschutz</a></td></tr>' +
@@ -164,7 +167,7 @@ function randomToken() {
 
 // Sends one email. `lang` is the recipient's language; keep=false for emails
 // that must not be stored (one-time links).
-export async function sendMail(env, { to, lang, key, params, replyTo, vault, keep }) {
+export async function sendMail(env, { to, lang, key, params, replyTo, vault, keep, unsub }) {
   if (!to) return { skipped: 'no recipient' };
   lang = pickLang(lang) || 'en';
   params = params || {};
@@ -181,8 +184,9 @@ export async function sendMail(env, { to, lang, key, params, replyTo, vault, kee
       links = LANGS.filter((l) => l !== lang).map((l) => ({ l, url: site + '/api/mail?m=' + id + '&k=' + token + '&lang=' + l }));
     } catch (e) { links = []; }
   }
-  const out = renderMail(lang, key, params, { site, vault, links });
-  return sendEmail(env, { to, subject: out.subject, text: out.text, html: out.html, replyTo });
+  const out = renderMail(lang, key, params, { site, vault, links, unsub });
+  return sendEmail(env, { to, subject: out.subject, text: out.text, html: out.html, replyTo,
+    headers: unsub ? { 'List-Unsubscribe': '<' + unsub + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } : undefined });
 }
 
 // The studio reads its emails in its own language: STUDIO_LANG if set,

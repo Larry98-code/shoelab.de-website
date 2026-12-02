@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import Constants from 'expo-constants';
 import { Image } from 'expo-image';
-import { API } from '../lib/api';
+import { API, api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { LANGS, LANG_NAMES, useI18n } from '../lib/i18n';
 import { errText } from '../lib/errors';
@@ -22,6 +22,15 @@ export default function Settings() {
   const [langOpen, setLangOpen] = useState(false), [delOpen, setDelOpen] = useState(false);
   const [pw, setPw] = useState(''), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
   useEffect(() => { pushEnabled().then(setPush); }, []);
+  // ShoeLab news: 'on', 'pending' (waiting for the email confirmation), 'off' or null
+  const [news, setNews] = useState<string | null>(null);
+  useEffect(() => { if (me) api('/api/account/me').then((r) => { if (r.ok) setNews(r.data?.user?.news ?? null); }); }, [me]);
+  const toggleNews = async (on: boolean) => {
+    const before = news;
+    setNews(on ? 'on' : 'off');
+    const r = await api('/api/account/news', { body: { on } });
+    if (r.ok) setNews(r.data.news); else { setNews(before); tap('warn'); }
+  };
   const web = (p: string) => WebBrowser.openBrowserAsync(API + p);
   const togglePush = async (on: boolean) => {
     setPushNote('');
@@ -50,6 +59,7 @@ export default function Settings() {
 
       <View style={s.group}>
         {me ? <ListItem icon="bell" title={t('meNotifications')} sub={pushNote || t('meNotificationsP')} right={sw(push, togglePush, t('meNotifications'))} /> : null}
+        {me ? <ListItem icon="mail" title={t('newsT')} sub={news === 'pending' ? t('newsPending') : t('newsP')} right={sw(news === 'on' || news === 'pending', toggleNews, t('newsT'))} /> : null}
         {me && Platform.OS !== 'web' ? <ListItem icon="faceid" title={t(Platform.OS === 'ios' ? 'meFaceId' : 'meFaceIdAndroid')} sub={t('meFaceIdP')}
           right={sw(bioLock, async (on) => { await setBioLock(on); }, t('meFaceId'))} /> : null}
         <ListItem icon="globe" title={t('meLanguage')} sub={LANG_NAMES[lang]} onPress={() => setLangOpen(true)} />

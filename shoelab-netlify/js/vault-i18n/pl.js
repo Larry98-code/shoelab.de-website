@@ -733,5 +733,28 @@
   e_paused_trading: 'Vault jest na chwilę wstrzymany — spróbuj ponownie później.', e_paused_listings: 'Nowe ogłoszenia są na chwilę wstrzymane — spróbuj ponownie później.',
   e_paused_signups: 'Zakładanie kont jest na chwilę wstrzymane — spróbuj ponownie później.', e_email_blocked: 'Tego adresu e-mail nie można użyć do założenia nowego konta. Jeśli uważasz, że to pomyłka, napisz do nas.',
   // ShoeLab on hold (functions/_shared/core.js)
-  pausedHold: 'ShoeLab robi krótką przerwę — kupowanie, sprzedawanie i Legit Check są wstrzymane. Wkrótce wracamy.', e_on_hold: 'ShoeLab robi krótką przerwę, dlatego teraz nie jest to możliwe. Wkrótce wracamy.'
+  pausedHold: 'ShoeLab robi krótką przerwę — kupowanie, sprzedawanie i Legit Check są wstrzymane. Wkrótce wracamy.', e_on_hold: 'ShoeLab robi krótką przerwę, dlatego teraz nie jest to możliwe. Wkrótce wracamy.',
+  // ShoeLab news: the opt-in at sign-up and the console's News tab
+  newsOpt: 'Tak, chcę dostawać newsy ShoeLab e-mailem – ponowne otwarcie, nowe usługi i oferty. Wypisać się można w każdej chwili.',
+  tabNews: 'Newsy',
+  adNewsT: 'Newsy ShoeLab',
+  adNewsP: 'Napisz do wszystkich, którzy się zapisali: e-mailem (powitanie i pożegnanie w ich języku) i jako powiadomienie w aplikacji. Twój tekst wyjdzie dokładnie tak, jak go napiszesz.',
+  adNewsCount: '{n} zapisanych · {p} czeka na potwierdzenie · {o} wypisanych',
+  adNewsSubject: 'Temat',
+  adNewsSubjectPh: 'Na przykład: Otwieramy się w poniedziałek',
+  adNewsMsg: 'Wiadomość',
+  adNewsMsgPh: 'Co chcesz im przekazać?',
+  adNewsUrl: 'Link (opcjonalnie)',
+  adNewsUrlPh: 'https://… lub /booking',
+  adNewsTest: 'Wyślij test do mnie',
+  adNewsSend: 'Wyślij do {n}',
+  adNewsConfirm: 'To trafi od razu do {n} osób i nie da się tego cofnąć. Wysłać?',
+  adNewsTestSent: 'Test wysłany na {email}.',
+  adNewsSent: 'Wysłano do {n}.',
+  adNewsFailed: '{n} nie udało się wysłać. Ostrzeżenie e-mail w konsoli mówi dlaczego.',
+  adNewsPast: 'Wysłane wcześniej',
+  adNewsNone: 'Jeszcze nic nie wysłano.',
+  adNewsRow: 'E-maile: {n} · aplikacja: {p}',
+  e_news_empty: 'Najpierw wpisz temat i wiadomość.',
+  e_news_nobody: 'Nikt się jeszcze nie zapisał.'
 };

@@ -64,6 +64,8 @@ const COLUMNS = [
   ['users', 'status', 'TEXT'], ['users', 'status_until', 'TEXT'], ['users', 'status_reason', 'TEXT'], ['users', 'status_note', 'TEXT'],
   ['users', 'no_sell_until', 'TEXT'], ['users', 'no_buy_until', 'TEXT'], ['users', 'listings_hidden', 'INTEGER'],
   ['users', 'sessions_after', 'TEXT'], ['users', 'last_seen', 'TEXT'],
+  // ShoeLab news (see _shared/news.js): 'pending' until the email is confirmed, then 'on'; 'off' after unsubscribing
+  ['users', 'news', 'TEXT'], ['users', 'news_at', 'TEXT'],
 ];
 const TABLES = [
   // one-time links: email confirmation (and anything like it later)
@@ -87,6 +89,12 @@ const TABLES = [
   'CREATE INDEX IF NOT EXISTS mail_failures_created ON mail_failures(created_at)',
   // when an email last went out: failures before it are history, not a warning
   'CREATE TABLE IF NOT EXISTS mail_ok (id INTEGER PRIMARY KEY CHECK (id = 1), at TEXT NOT NULL)',
+  // every ShoeLab news email the studio sent from the console
+  `CREATE TABLE IF NOT EXISTS news_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, subject TEXT NOT NULL, message TEXT NOT NULL, url TEXT,
+    sent INTEGER NOT NULL DEFAULT 0, failed INTEGER NOT NULL DEFAULT 0, pushed INTEGER NOT NULL DEFAULT 0,
+    by_user INTEGER, created_at TEXT NOT NULL
+  )`,
 ];
 
 export async function addMissingColumns(env, columns) {

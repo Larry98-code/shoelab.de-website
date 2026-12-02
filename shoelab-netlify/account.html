@@ -110,6 +110,17 @@ a{color:inherit;text-decoration:none;}
 .msg{font-size:0.82rem;margin-top:0.9rem;min-height:1.1rem;}
 .msg.ok{color:#46d369;}.msg.err{color:#ff6b6b;}
 
+.news-p{font-size:.88rem;line-height:1.65;color:#b4b4b4;margin:-.5rem 0 1.1rem;}
+.switch{display:flex;align-items:center;gap:.8rem;cursor:pointer;font-size:.92rem;color:#fff;}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;}
+.switch-ui{flex:none;width:44px;height:26px;border-radius:99px;background:#2a2a2e;border:1px solid rgba(255,255,255,.14);position:relative;transition:background .25s,border-color .25s;}
+.switch-ui::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#bbb;transition:transform .28s cubic-bezier(.3,1.4,.5,1),background .25s;}
+.switch input:checked+.switch-ui{background:#CC1111;border-color:#CC1111;}
+.switch input:checked+.switch-ui::after{transform:translateX(18px);background:#fff;}
+.switch input:focus-visible+.switch-ui{outline:2px solid #fff;outline-offset:3px;}
+.switch input:disabled+.switch-ui{opacity:.5;}
+@media (prefers-reduced-motion:reduce){.switch-ui,.switch-ui::after{transition:none;}}
+
 /* orders */
 .order{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);}
 .order:last-child{border-bottom:none;}
@@ -257,6 +268,13 @@ a{color:inherit;text-decoration:none;}
           <div class="msg" id="pfMsg"></div>
         </form>
       </div>
+      <!-- ShoeLab news: opt-in only; see functions/api/account/news.js -->
+      <div class="card news-card" id="newsCard" hidden>
+        <div class="card-title" id="newsT">ShoeLab news</div>
+        <p class="news-p" id="newsP"></p>
+        <label class="switch"><input type="checkbox" id="newsOn"><span class="switch-ui" aria-hidden="true"></span><span id="newsL">Send me ShoeLab news</span></label>
+        <div class="msg" id="newsMsg" role="status"></div>
+      </div>
     </section>
 
     <!-- ORDERS -->
@@ -336,6 +354,32 @@ a{color:inherit;text-decoration:none;}
     if(!l){ var b=(navigator.language||'en').slice(0,2).toLowerCase(); l=VT[b]?b:'en'; }
     return VT[l][k];
   }
+  /* ── ShoeLab news ── */
+  var NT = {"en": {"t": "ShoeLab news", "p": "Updates from the studio by email: when we reopen, new services and offers. Only now and then, never shared, unsubscribe anytime.", "l": "Send me ShoeLab news", "pending": "Almost there: confirm your email address (see the banner above) and your subscription starts.", "on": "You’re subscribed. A short welcome email is on its way.", "off": "Unsubscribed. Emails about your bookings and orders still arrive as usual.", "err": "That didn’t work. Please try again."}, "de": {"t": "ShoeLab-News", "p": "Neuigkeiten aus dem Studio per E-Mail: wann wir wieder öffnen, neue Services und Angebote. Nur ab und zu, nie weitergegeben, jederzeit abbestellbar.", "l": "ShoeLab-News per E-Mail erhalten", "pending": "Fast geschafft: Bestätige deine E-Mail-Adresse (siehe Hinweis oben), dann startet dein Abo.", "on": "Du hast die News abonniert. Eine kurze Willkommens-E-Mail ist unterwegs.", "off": "Abgemeldet. E-Mails zu deinen Buchungen und Bestellungen kommen weiterhin wie gewohnt.", "err": "Das hat nicht geklappt. Bitte versuch es noch einmal."}, "pl": {"t": "Newsy ShoeLab", "p": "Wiadomości ze studia e-mailem: kiedy otwieramy się ponownie, nowe usługi i oferty. Tylko od czasu do czasu, nigdy nie udostępniamy, wypisać się można w każdej chwili.", "l": "Chcę dostawać newsy ShoeLab", "pending": "Prawie gotowe: potwierdź adres e-mail (patrz komunikat powyżej), a subskrypcja się rozpocznie.", "on": "Zapisano. Krótki e-mail powitalny jest w drodze.", "off": "Wypisano. Wiadomości o rezerwacjach i zamówieniach nadal będą przychodzić.", "err": "Nie udało się. Spróbuj ponownie."}, "ru": {"t": "Новости ShoeLab", "p": "Новости студии по почте: когда мы снова открываемся, новые услуги и предложения. Изредка, никому не передаём, отписаться можно в любой момент.", "l": "Получать новости ShoeLab", "pending": "Почти готово: подтвердите адрес почты (см. сообщение выше), и подписка начнётся.", "on": "Вы подписаны. Короткое приветственное письмо уже в пути.", "off": "Вы отписались. Письма о записях и заказах по-прежнему будут приходить.", "err": "Не получилось. Попробуйте ещё раз."}, "uk": {"t": "Новини ShoeLab", "p": "Новини студії поштою: коли ми знову відкриваємося, нові послуги та пропозиції. Зрідка, нікому не передаємо, відписатися можна будь-коли.", "l": "Отримувати новини ShoeLab", "pending": "Майже готово: підтвердьте адресу пошти (див. повідомлення вище), і підписка почнеться.", "on": "Ви підписані. Короткий вітальний лист уже в дорозі.", "off": "Ви відписалися. Листи про записи й замовлення надходитимуть як завжди.", "err": "Не вдалося. Спробуйте ще раз."}, "it": {"t": "News di ShoeLab", "p": "Novità dallo studio via email: quando riapriamo, nuovi servizi e offerte. Solo ogni tanto, mai condivise, disiscrizione in qualsiasi momento.", "l": "Ricevi le news di ShoeLab", "pending": "Ci sei quasi: conferma il tuo indirizzo email (vedi l’avviso sopra) e l’iscrizione parte.", "on": "Iscrizione attiva. Una breve email di benvenuto è in arrivo.", "off": "Disiscritto. Le email su prenotazioni e ordini continuano ad arrivare.", "err": "Non ha funzionato. Riprova."}, "es": {"t": "Novedades de ShoeLab", "p": "Noticias del estudio por correo: cuándo reabrimos, nuevos servicios y ofertas. Solo de vez en cuando, nunca compartidas, baja en cualquier momento.", "l": "Recibir las novedades de ShoeLab", "pending": "Casi listo: confirma tu correo (mira el aviso de arriba) y empieza tu suscripción.", "on": "Suscrito. Un breve correo de bienvenida va en camino.", "off": "Dado de baja. Los correos sobre reservas y pedidos siguen llegando como siempre.", "err": "No ha funcionado. Inténtalo de nuevo."}, "fr": {"t": "Actus ShoeLab", "p": "Les nouvelles du studio par e-mail : quand on rouvre, nouveaux services et offres. De temps en temps seulement, jamais partagées, désabonnement à tout moment.", "l": "Recevoir les actus ShoeLab", "pending": "Presque fini : confirme ton adresse e-mail (voir l’avis plus haut) et ton abonnement démarre.", "on": "Abonné. Un court e-mail de bienvenue arrive.", "off": "Désabonné. Les e-mails sur tes réservations et commandes arrivent toujours.", "err": "Ça n’a pas marché. Réessaie."}};
+  function nt(k){
+    var m=document.cookie.match(/(?:^|;\s*)shoelab_lang=([a-z]{2})/), l=m&&NT[m[1]]?m[1]:'';
+    if(!l){ var b=(navigator.language||'en').slice(0,2).toLowerCase(); l=NT[b]?b:'en'; }
+    return NT[l][k];
+  }
+  function newsCard(u){
+    var card=$('newsCard'), box=$('newsOn'), msg=$('newsMsg');
+    $('newsT').textContent=nt('t'); $('newsP').textContent=nt('p'); $('newsL').textContent=nt('l');
+    box.checked = u.news==='on' || u.news==='pending';
+    setMsg(msg, u.news==='pending' ? nt('pending') : '', true);
+    card.hidden=false;
+    box.onchange=function(){
+      box.disabled=true;
+      api('/api/account/news', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({on:box.checked})})
+        .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+        .then(function(res){
+          box.disabled=false;
+          if(!res.ok){ box.checked=!box.checked; setMsg(msg, nt('err'), false); return; }
+          box.checked = res.d.news!=='off';
+          setMsg(msg, nt(res.d.news), true);
+        })
+        .catch(function(){ box.disabled=false; box.checked=!box.checked; setMsg(msg, nt('err'), false); });
+    };
+  }
   function verifyNote(u){
     var box=$('verifyNote'), flag=new URLSearchParams(location.search).get('verified');
     if(flag!=null){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} }
@@ -376,6 +420,7 @@ a{color:inherit;text-decoration:none;}
     $('pfCountry').value = u.country || '';
     try{ localStorage.setItem('shoelab_user', JSON.stringify({name:u.name,email:u.email})); }catch(e){}
     verifyNote(u);
+    newsCard(u);
     loadOrders();
   }
 

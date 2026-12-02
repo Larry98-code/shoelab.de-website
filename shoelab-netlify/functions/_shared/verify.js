@@ -19,6 +19,10 @@ export async function sendVerification(env, user, lang, next) {
     .bind(token, user.id, 'verify', safeNext(next), new Date(now.getTime() + TTL).toISOString(), now.toISOString()).run();
   await sendMail(env, {
     to: user.email, lang, key: 'verifyEmail', keep: false,
-    params: { name: String(user.name || '').trim().split(/\s+/)[0] || '', url: siteUrl(env) + '/api/account/verify?t=' + token },
+    params: {
+      name: String(user.name || '').trim().split(/\s+/)[0] || '', url: siteUrl(env) + '/api/account/verify?t=' + token,
+      // they also asked for ShoeLab news: this click confirms that too (double opt-in, see news.js)
+      newsLine: user.news === 'pending' ? { k: 'verifyNews' } : '',
+    },
   });
 }

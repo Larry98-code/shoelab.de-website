@@ -731,5 +731,28 @@
   e_paused_trading: 'Der Vault ist kurz pausiert – bitte versuch es später noch einmal.', e_paused_listings: 'Neue Anzeigen sind kurz pausiert – bitte versuch es später noch einmal.',
   e_paused_signups: 'Neue Konten sind kurz pausiert – bitte versuch es später noch einmal.', e_email_blocked: 'Diese E-Mail-Adresse kann nicht für ein neues Konto verwendet werden. Wenn du glaubst, dass das ein Fehler ist, schreib uns.',
   // ShoeLab on hold (functions/_shared/core.js)
-  pausedHold: 'ShoeLab legt eine kurze Pause ein — Kaufen, Verkaufen und der Legit Check ruhen. Wir sind bald zurück.', e_on_hold: 'ShoeLab legt eine kurze Pause ein, deshalb ist das gerade nicht möglich. Wir sind bald zurück.'
+  pausedHold: 'ShoeLab legt eine kurze Pause ein — Kaufen, Verkaufen und der Legit Check ruhen. Wir sind bald zurück.', e_on_hold: 'ShoeLab legt eine kurze Pause ein, deshalb ist das gerade nicht möglich. Wir sind bald zurück.',
+  // ShoeLab news: the opt-in at sign-up and the console's News tab
+  newsOpt: 'Ja, ich möchte ShoeLab-News per E-Mail – Wiedereröffnung, neue Services und Angebote. Jederzeit abbestellbar.',
+  tabNews: 'News',
+  adNewsT: 'ShoeLab-News',
+  adNewsP: 'Schreib allen, die die News abonniert haben: per E-Mail (Begrüßung und Gruß in ihrer Sprache) und als Mitteilung in der App. Dein Text geht genau so raus, wie du ihn schreibst.',
+  adNewsCount: '{n} abonniert · {p} warten auf Bestätigung · {o} abgemeldet',
+  adNewsSubject: 'Betreff',
+  adNewsSubjectPh: 'Zum Beispiel: Ab Montag sind wir wieder da',
+  adNewsMsg: 'Nachricht',
+  adNewsMsgPh: 'Was möchtest du ihnen sagen?',
+  adNewsUrl: 'Link (optional)',
+  adNewsUrlPh: 'https://… oder /booking',
+  adNewsTest: 'Test an mich senden',
+  adNewsSend: 'An {n} senden',
+  adNewsConfirm: 'Das geht sofort an {n} Personen und lässt sich nicht zurücknehmen. Jetzt senden?',
+  adNewsTestSent: 'Test an {email} gesendet.',
+  adNewsSent: 'An {n} gesendet.',
+  adNewsFailed: '{n} konnten nicht gesendet werden. Die E-Mail-Warnung in der Konsole sagt, warum.',
+  adNewsPast: 'Bisher gesendet',
+  adNewsNone: 'Noch nichts gesendet.',
+  adNewsRow: 'E-Mails: {n} · App: {p}',
+  e_news_empty: 'Schreib zuerst einen Betreff und eine Nachricht.',
+  e_news_nobody: 'Noch hat niemand abonniert.'
 };

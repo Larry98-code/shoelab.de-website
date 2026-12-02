@@ -210,6 +210,7 @@ html.v-wait .v-main,html.v-wait .v-foot{opacity:0;}
 .v-money .v-input{padding-left:1.85rem;}
 .v-check{display:flex;gap:0.65rem;align-items:flex-start;cursor:pointer;font-size:0.84rem;color:#ddd;line-height:1.45;}
 .v-check input{width:18px;height:18px;margin-top:0.1rem;accent-color:var(--gold);flex-shrink:0;}
+.v-news-opt{margin:0.15rem 0 1rem;font-size:0.8rem;color:var(--muted);}
 .v-switch{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;}
 .v-switch input{position:absolute;opacity:0;pointer-events:none;}
 .v-switch .knob{width:42px;height:24px;border-radius:999px;background:var(--dark4);border:1px solid var(--border-hi);position:relative;flex-shrink:0;transition:background .2s;}
@@ -1534,6 +1535,11 @@ html.v-vw-lock,html.v-vw-lock body{overflow:hidden;}
 .adm-ctl h3 svg{width:20px;height:20px;color:var(--gold);}
 .adm-ctl .v-state{margin:0.8rem 0;}
 .adm-ctl .row{margin-top:1rem;}
+.adm-news .v-label{margin-top:0.9rem;}
+.adm-news .row{display:flex;flex-wrap:wrap;gap:0.6rem;}
+.adm-news-count{margin:0.9rem 0 0.2rem;font-size:0.86rem;color:var(--muted);}
+.adm-news-count b{color:#fff;font-size:1.05rem;}
+.adm-news-h{margin:1.6rem 0 0.8rem;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-weight:500;}
 .adm-ctl>.v-note:last-child{margin-top:1rem;display:flex;gap:0.4rem;align-items:flex-start;}
 .adm-ctl>.v-note svg{width:15px;height:15px;flex-shrink:0;color:var(--gold);}
 .adm-switch{display:flex;gap:0.9rem;align-items:flex-start;padding:0.9rem 0;border-bottom:1px solid var(--border);cursor:pointer;}

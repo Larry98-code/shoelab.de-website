@@ -731,5 +731,28 @@
   e_paused_trading: 'El Vault está en pausa por un momento. Inténtalo de nuevo más tarde.', e_paused_listings: 'Los anuncios nuevos están en pausa por un momento. Inténtalo de nuevo más tarde.',
   e_paused_signups: 'Las cuentas nuevas están en pausa por un momento. Inténtalo de nuevo más tarde.', e_email_blocked: 'Esta dirección de email no se puede usar para una cuenta nueva. Si crees que es un error, escríbenos.',
   // ShoeLab on hold (functions/_shared/core.js)
-  pausedHold: 'ShoeLab se toma un breve descanso: comprar, vender y el Legit Check están en pausa. Volvemos pronto.', e_on_hold: 'ShoeLab se toma un breve descanso, así que ahora mismo no es posible. Volvemos pronto.'
+  pausedHold: 'ShoeLab se toma un breve descanso: comprar, vender y el Legit Check están en pausa. Volvemos pronto.', e_on_hold: 'ShoeLab se toma un breve descanso, así que ahora mismo no es posible. Volvemos pronto.',
+  // ShoeLab news: the opt-in at sign-up and the console's News tab
+  newsOpt: 'Sí, quiero recibir las novedades de ShoeLab por correo: reapertura, nuevos servicios y ofertas. Baja en cualquier momento.',
+  tabNews: 'Novedades',
+  adNewsT: 'Novedades de ShoeLab',
+  adNewsP: 'Escribe a todos los suscritos: por correo (saludo y despedida en su idioma) y como notificación en la app. Tu texto sale tal cual lo escribes.',
+  adNewsCount: '{n} suscritos · {p} pendientes de confirmar · {o} dados de baja',
+  adNewsSubject: 'Asunto',
+  adNewsSubjectPh: 'Por ejemplo: Reabrimos el lunes',
+  adNewsMsg: 'Mensaje',
+  adNewsMsgPh: '¿Qué quieres contarles?',
+  adNewsUrl: 'Enlace (opcional)',
+  adNewsUrlPh: 'https://… o /booking',
+  adNewsTest: 'Enviarme una prueba',
+  adNewsSend: 'Enviar a {n}',
+  adNewsConfirm: 'Se envía ya a {n} personas y no se puede deshacer. ¿Enviar?',
+  adNewsTestSent: 'Prueba enviada a {email}.',
+  adNewsSent: 'Enviado a {n}.',
+  adNewsFailed: '{n} no se pudieron enviar. El aviso de correo en la consola explica por qué.',
+  adNewsPast: 'Enviados antes',
+  adNewsNone: 'Aún no se ha enviado nada.',
+  adNewsRow: 'Correos: {n} · app: {p}',
+  e_news_empty: 'Escribe primero un asunto y un mensaje.',
+  e_news_nobody: 'Aún no se ha suscrito nadie.'
 };

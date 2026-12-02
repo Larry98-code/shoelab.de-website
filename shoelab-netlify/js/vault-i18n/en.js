@@ -730,5 +730,28 @@
   e_paused_trading: 'The Vault is paused for a moment — please try again later.', e_paused_listings: 'New listings are paused for a moment — please try again later.',
   e_paused_signups: 'New accounts are paused for a moment — please try again later.', e_email_blocked: 'This email address cannot be used for a new account. If you think this is a mistake, write to us.',
   // ShoeLab on hold (functions/_shared/core.js)
-  pausedHold: 'ShoeLab is taking a short pause — buying, selling and the Legit Check are on hold. We’ll be back soon.', e_on_hold: 'ShoeLab is taking a short pause, so this isn’t possible right now. We’ll be back soon.'
+  pausedHold: 'ShoeLab is taking a short pause — buying, selling and the Legit Check are on hold. We’ll be back soon.', e_on_hold: 'ShoeLab is taking a short pause, so this isn’t possible right now. We’ll be back soon.',
+  // ShoeLab news: the opt-in at sign-up and the console's News tab
+  newsOpt: 'Yes, I’d like ShoeLab news by email — reopening dates, new services and offers. Unsubscribe anytime.',
+  tabNews: 'News',
+  adNewsT: 'ShoeLab news',
+  adNewsP: 'Write to everyone who subscribed: by email (greeting and sign-off in their own language) and as a notification in the app. Your text goes out exactly as you write it.',
+  adNewsCount: '{n} subscribed · {p} waiting to confirm · {o} unsubscribed',
+  adNewsSubject: 'Subject',
+  adNewsSubjectPh: 'For example: We reopen on Monday',
+  adNewsMsg: 'Message',
+  adNewsMsgPh: 'What would you like to tell them?',
+  adNewsUrl: 'Link (optional)',
+  adNewsUrlPh: 'https://… or /booking',
+  adNewsTest: 'Send a test to me',
+  adNewsSend: 'Send to {n}',
+  adNewsConfirm: 'This goes out to {n} people right away and cannot be undone. Send it?',
+  adNewsTestSent: 'Test sent to {email}.',
+  adNewsSent: 'Sent to {n}.',
+  adNewsFailed: '{n} could not be sent. The email warning in the console says why.',
+  adNewsPast: 'Sent before',
+  adNewsNone: 'Nothing sent yet.',
+  adNewsRow: 'Emails: {n} · app: {p}',
+  e_news_empty: 'Write a subject and a message first.',
+  e_news_nobody: 'Nobody has subscribed yet.'
 };
