@@ -89,7 +89,7 @@
         <h2 data-t="details">Your details</h2>
         <div class="sum-line"><span data-t="first">First name</span><span id="coName">—</span></div>
         <div class="sum-line"><span data-t="email">Email</span><span id="coEmail">—</span></div>
-        <div class="sum-line"><span data-t="phone">Phone / WhatsApp</span><span id="coPhone">—</span></div>
+        <div class="sum-line"><span data-t="phone">Phone</span><span id="coPhone">—</span></div>
         <div class="sum-line" id="coNotesRow" style="display:none;"><span data-t="notes">Notes</span><span id="coNotes">—</span></div>
         <label class="co-feedback"><input type="checkbox" id="coFeedback"/><span data-t="feedbackOk">Ask me how it went after my appointment (one email, the day after).</span></label>
         <div class="btn-row">
@@ -129,7 +129,7 @@
 <script src="https://js.stripe.com/v3/"></script>
 <script src="/js/sl-geo.js?v=2"></script>
 <script src="/js/sl-stripe.js?v=1"></script>
-<script src="/js/flow.js?v=4"></script>
+<script src="/js/flow.js?v=5"></script>
 <script>
 (function(){
   var F = window.SLFlow, S = window.SLStripe;
@@ -228,7 +228,7 @@
 
     var price = S.priceFor(isSub() ? 'subscription' : 'onetime', order.serviceName);
     if (!price) {
-      fail('We could not start the payment for this service. Reserve without paying below, or message us on WhatsApp.');
+      fail('We could not start the payment for this service. Reserve without paying below, or send us a DM on Instagram (@shoelab.brmn).');
       return;
     }
 
@@ -266,10 +266,10 @@
       if (res && res.ok) {
         location.href = doneUrl('&mode=studio');
       } else {
-        fail((res && res.error) || 'We could not save that booking. Please try again, or message us on WhatsApp.');
+        fail((res && res.error) || 'We could not save that booking. Please try again, or send us a DM on Instagram (@shoelab.brmn).');
       }
     }).catch(function(){
-      fail('We could not save that booking. Please try again, or message us on WhatsApp.');
+      fail('We could not save that booking. Please try again, or send us a DM on Instagram (@shoelab.brmn).');
     });
   });
 
