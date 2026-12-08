@@ -20,5 +20,7 @@ export function appPath(url: string): string | null {
   return null;
 }
 
-// The studio's WhatsApp: only offered by Wesley, as the last resort.
-export const WHATSAPP = 'https://wa.me/491772258878';
+// The studio's Instagram (@shoelab.brmn). The ig.me link opens a chat in the
+// Instagram app when it is installed (Instagram on the web otherwise).
+export const INSTAGRAM_DM = 'https://ig.me/m/shoelab.brmn';
+export const INSTAGRAM_PROFILE = 'https://www.instagram.com/shoelab.brmn/';

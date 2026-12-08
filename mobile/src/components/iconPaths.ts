@@ -45,5 +45,6 @@ export const ICON_PATHS: Record<string, string> = {
  "mail": "<rect x=\"3.5\" y=\"5.5\" width=\"17\" height=\"13\" rx=\"2\"/><path d=\"M4 7l8 6 8-6\"/>",
  "chevron": "<path d=\"M9.5 5.5L16 12l-6.5 6.5\"/>",
  "camflip": "<path d=\"M4 9V7a1 1 0 0 1 1-1h3l1.5-2h5L16 6h3a1 1 0 0 1 1 1v2\"/><path d=\"M20 15v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2\"/><path d=\"M8 12h8M14 10l2 2-2 2\"/>",
- "bolt2": "<path d=\"M13 3L5 13.5h6L10 21l8-10.5h-6z\"/>"
+ "bolt2": "<path d=\"M13 3L5 13.5h6L10 21l8-10.5h-6z\"/>",
+ "instagram": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.2\" cy=\"6.8\" r=\"0.6\"/>"
 };

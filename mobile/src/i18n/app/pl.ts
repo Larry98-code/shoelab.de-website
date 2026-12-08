@@ -6,7 +6,7 @@ export default {
   homeVaultT: 'Nowości w Vault', homeSeeAll: 'Zobacz wszystkie', homeLegitT: 'Para wypatrzona gdzie indziej?',
   homeLegitP: 'Wyślij nam zdjęcia — nasze laboratorium powie Ci, czy jest oryginalna.', homeLegitBtn: 'Rozpocznij Legit Check',
   homeSellT: 'Sprzedawaj z dowodem', homeSellP: 'Każdą parę sprawdza specjalista. Kupujący płacą za to więcej.', homeSellBtn: 'Sprzedaj parę',
-  homeReviews: 'Opinie', homeContact: 'Napisz do studia', homeWhatsApp: 'WhatsApp', homeEmail: 'E-mail',
+  homeReviews: 'Opinie', homeContact: 'Napisz do studia', homeEmail: 'E-mail',
   svcFrom: 'od {amount}', pairsN_one: '{n} para', pairsN_few: '{n} pary', pairsN_many: '{n} par', pairsN_other: '{n} pary',
   holdBadge: 'Tymczasowo zamknięte', holdTitle: 'Wkrótce wracamy',
   holdText: 'ShoeLab robi krótką przerwę. Przygotowując nasz powrót, wstrzymujemy wszystkie usługi — czyszczenie i rezerwacje w studiu, Vault oraz Legit Check. Dziękujemy za cierpliwość i zaufanie. Nie możemy się doczekać, aż znów powitamy Ciebie i Twoje sneakersy.',
@@ -36,7 +36,7 @@ export default {
   sellView: 'Zobacz swoje ogłoszenie', sellAnother: 'Sprzedaj kolejną parę',
   camAllowT: 'Dostęp do aparatu', camAllowP: 'ShoeLab używa aparatu do fotografowania Twojej pary — z konturem dla każdego ujęcia. Twoje zdjęcia są wykorzystywane wyłącznie w Twoim ogłoszeniu.', camAllow: 'Zezwól na dostęp',
   offline: 'Brak połączenia — pokazujemy ostatnio pobrane dane.', retry: 'Spróbuj ponownie', pullRefresh: 'Pociągnij, aby odświeżyć',
-  wesAsk: 'Zapytaj Wesleya', wesHello: 'Cześć, jestem Wesley, asystent AI w ShoeLab. Pytaj o czyszczenie, Vault, Legit Check albo swoje zamówienia — albo wyślij mi zdjęcie swojej pary, a powiem ci, jakiego zabiegu potrzebuje. Jeśli sprawa wymaga człowieka, przekażę ją specjaliście.', wesQPhoto: 'Jakiego zabiegu potrzebuje moja para?', wesQBook: 'Jak zarezerwować czyszczenie?', wesPhoto: 'Wyślij zdjęcie swojej pary', wesPhotoQ: 'Jakiego zabiegu potrzebuje ta para?', wesNew: 'Nowy czat', wesWaT: 'Napisz do zespołu na WhatsAppie', wesWaP: 'W pilnych sprawach zespół ShoeLab odpowie ci bezpośrednio.',
+  wesAsk: 'Zapytaj Wesleya', wesHello: 'Cześć, jestem Wesley, asystent AI w ShoeLab. Pytaj o czyszczenie, Vault, Legit Check albo swoje zamówienia — albo wyślij mi zdjęcie swojej pary, a powiem ci, jakiego zabiegu potrzebuje. Jeśli sprawa wymaga człowieka, przekażę ją specjaliście.', wesQPhoto: 'Jakiego zabiegu potrzebuje moja para?', wesQBook: 'Jak zarezerwować czyszczenie?', wesPhoto: 'Wyślij zdjęcie swojej pary', wesPhotoQ: 'Jakiego zabiegu potrzebuje ta para?', wesNew: 'Nowy czat', wesIgT: 'Napisz do nas na Instagramie', wesIgP: '@shoelab.brmn — w pilnych sprawach zespół ShoeLab odpowie ci bezpośrednio.',
   // ShoeLab news (the switch in Settings; the opt-in text itself is the Vault's newsOpt)
   newsT: 'Newsy ShoeLab', newsP: 'Ponowne otwarcie, nowe usługi i oferty e-mailem.', newsPending: 'Potwierdź adres e-mail, a subskrypcja się rozpocznie.',
 } as Record<string, string>;
