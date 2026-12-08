@@ -20,7 +20,7 @@ That is a deliberate choice, and everything below is set up around it:
 - **Customers who book** get the full drop-off address privately, in their
   confirmation email. It comes from the `DROPOFF_ADDRESS` secret (see
   BOOKINGS-EMAIL.md) and never appears on the website. Until you set it, the
-  email tells them you will send the address on WhatsApp.
+  email tells them you will email them the address.
 - **Google** can show you without the address: set the profile up as a
   service-area business (step 5). Google still asks for your real address to
   verify you, but keeps it private.

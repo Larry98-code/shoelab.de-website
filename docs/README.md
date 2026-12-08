@@ -47,13 +47,13 @@ takes effect. `/api/health` then shows what the live site can see.
 ## Contact details: one place only
 
 The studio's contact details appear only in the homepage's Contact section
-(`#contact`, its own section just above the footer): the street and postcode, a **WhatsApp** button (`wa.me` link,
-the number itself is not shown), the email and the hours. Every other page,
+(`#contact`, its own section just above the footer): the street and postcode, an **Instagram** button (a direct-message
+link to @shoelab.brmn, `ig.me/m/shoelab.brmn`), the email and the hours. Every other page,
 Wesley and the error messages point to that section ("Contact the team",
 `/#contact`) instead of showing a number or address. The exceptions are the
 legal pages (Impressum, Datenschutz, Widerruf, AGB, Vault terms), where the
 law requires the contact details, and the private emails to customers, which
-link to WhatsApp. ShoeLab is dated from 2025 (copyright lines, and
+link to Instagram. The phone number appears only on the legal pages. ShoeLab is dated from 2025 (copyright lines, and
 `foundingDate` in the data for Google).
 
 ## The product shop: "Coming soon"
