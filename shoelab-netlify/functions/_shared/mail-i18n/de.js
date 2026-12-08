@@ -42,7 +42,7 @@ export default {
     liveNextFixed: 'So geht es weiter: Käufer können das Paar sofort kaufen. Sobald es verkauft ist, schreiben wir dir; du versendest dann innerhalb von drei Werktagen und bekommst dein Geld, sobald der Käufer das Paar hat.',
     liveNextOffers: 'So geht es weiter: Käufer können sofort kaufen oder dir ein Angebot machen, das du in My Vault annimmst, ablehnst oder mit einem Gegenangebot beantwortest. Sobald es verkauft ist, schreiben wir dir; du versendest dann innerhalb von drei Werktagen und bekommst dein Geld, sobald der Käufer das Paar hat.',
     liveNextAuction: 'So geht es weiter: Die Auktion läuft bis {ends}. Sobald sie mit einem Höchstbietenden endet, schreiben wir dir; du versendest dann innerhalb von drei Werktagen und bekommst dein Geld, sobald der Käufer das Paar hat.',
-    liveShare: 'Tipp: Teile den Link zu deiner Anzeige auf Instagram oder WhatsApp – geteilte Paare verkaufen sich schneller.',
+    liveShare: 'Tipp: Teile den Link zu deiner Anzeige auf Instagram oder mit Freunden – geteilte Paare verkaufen sich schneller.',
     // reviews and the satisfaction survey
     t_studio: 'Reinigung im Studio', t_vault_buy: 'Kauf im Vault', t_vault_sell: 'Verkauf im Vault', t_legit: 'Legit Check', t_shop: 'Shop', t_other: 'Etwas anderes',
     it_studio: 'Das Studio', it_vault: 'Der Vault', it_legit: 'Der Legit Check', it_shop: 'Der Shop', it_website: 'Die Website', it_other: 'Etwas anderes',
@@ -68,8 +68,8 @@ export default {
     footer: 'ShoeLab · Studio für Sneaker-Pflege · Bremen',
     footerVault: 'ShoeLab Vault · Sneaker-Resale mit Echtheitsprüfung von ShoeLab, Bremen',
     replyHint: 'Fragen? Antworte einfach auf diese E-Mail.',
-    whatsapp: 'Du kannst uns auch auf WhatsApp schreiben: https://wa.me/491772258878.',
-    dropoffTitle: 'Abgabeadresse:', dropoffLater: 'Die genaue Abgabeadresse schicken wir dir vor deinem Termin per WhatsApp.',
+    instagram: 'Du kannst uns auch eine DM auf Instagram schicken: https://ig.me/m/shoelab.brmn.',
+    dropoffTitle: 'Abgabeadresse:', dropoffLater: 'Die genaue Abgabeadresse schicken wir dir vor deinem Termin per E-Mail.',
     // table labels
     ref: 'Buchungsnummer', when: 'Termin', service: 'Leistung', plan: 'Abrechnung', amount: 'Betrag', toPay: 'Im Studio zu zahlen', paid: 'Bezahlt',
     item: 'Artikelpreis', auth: 'Echtheitsprüfung', ship: 'Versand', total: 'Gesamt', commission: 'ShoeLab-Provision',
@@ -103,7 +103,7 @@ export default {
   bookingReserved: {
     s: 'Deine ShoeLab-Buchung ist reserviert — {ref}',
     b: ['Hallo {name},', 'dein Termin bei ShoeLab ist reserviert.', '%rows', '%dropoff',
-      'Möchtest du etwas ändern? Antworte einfach auf diese E-Mail oder schreib uns auf WhatsApp: https://wa.me/491772258878.', '{signoff}'],
+      'Möchtest du etwas ändern? Antworte einfach auf diese E-Mail oder schreib uns auf Instagram: https://ig.me/m/shoelab.brmn.', '{signoff}'],
   },
   bookingRequested: {
     s: 'Deine Buchungsanfrage bei ShoeLab — {ref}',
@@ -114,7 +114,7 @@ export default {
   bookingPaid: {
     s: 'Zahlung bestätigt — dein ShoeLab-Termin {ref}',
     b: ['Hallo {name},', 'deine Zahlung ist eingegangen und dein Termin ist bestätigt.', '%rows', '%dropoff',
-      'Die meisten Behandlungen sind innerhalb von 48 Stunden fertig.', 'Fragen? Antworte einfach hier oder schreib uns auf WhatsApp: https://wa.me/491772258878.', '{signoff}'],
+      'Die meisten Behandlungen sind innerhalb von 48 Stunden fertig.', 'Fragen? Antworte einfach hier oder schreib uns auf Instagram: https://ig.me/m/shoelab.brmn.', '{signoff}'],
   },
 
   /* ── account ──────────────────────────────────────────────────────── */

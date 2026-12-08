@@ -42,7 +42,7 @@ export default {
     liveNextFixed: 'Co dalej: kupujący mogą kupić parę od razu. Gdy się sprzeda, od razu do Ciebie napiszemy; wysyłasz ją w ciągu trzech dni roboczych, a pieniądze dostajesz, gdy kupujący ją otrzyma.',
     liveNextOffers: 'Co dalej: kupujący mogą kupić parę od razu albo złożyć Ci ofertę, którą przyjmiesz, odrzucisz lub odpowiesz kontrofertą w My Vault. Gdy się sprzeda, od razu do Ciebie napiszemy; wysyłasz ją w ciągu trzech dni roboczych, a pieniądze dostajesz, gdy kupujący ją otrzyma.',
     liveNextAuction: 'Co dalej: aukcja trwa do {ends}. Napiszemy do Ciebie, gdy tylko zakończy się ze zwycięzcą; wysyłasz parę w ciągu trzech dni roboczych, a pieniądze dostajesz, gdy kupujący ją otrzyma.',
-    liveShare: 'Wskazówka: udostępnij link do ogłoszenia na Instagramie lub WhatsAppie — udostępniane pary sprzedają się szybciej.',
+    liveShare: 'Wskazówka: udostępnij link do ogłoszenia na Instagramie albo wyślij go znajomym — udostępniane pary sprzedają się szybciej.',
     // reviews and the satisfaction survey
     t_studio: 'Czyszczenie w studiu', t_vault_buy: 'Zakup w Vault', t_vault_sell: 'Sprzedaż w Vault', t_legit: 'Legit Check', t_shop: 'Sklep', t_other: 'Coś innego',
     it_studio: 'Studio', it_vault: 'Vault', it_legit: 'Legit Check', it_shop: 'Sklep', it_website: 'Strona internetowa', it_other: 'Coś innego',
@@ -68,8 +68,8 @@ export default {
     footer: 'ShoeLab · Studio pielęgnacji sneakersów · Brema',
     footerVault: 'ShoeLab Vault · odsprzedaż sneakersów z weryfikacją · ShoeLab, Brema',
     replyHint: 'Masz pytania? Po prostu odpowiedz na tę wiadomość.',
-    whatsapp: 'Możesz też napisać do nas na WhatsAppie: https://wa.me/491772258878.',
-    dropoffTitle: 'Gdzie przynieść buty:', dropoffLater: 'Dokładny adres, pod który przyniesiesz buty, wyślemy Ci na WhatsAppie przed wizytą.',
+    instagram: 'Możesz też napisać do nas na Instagramie: https://ig.me/m/shoelab.brmn.',
+    dropoffTitle: 'Gdzie przynieść buty:', dropoffLater: 'Dokładny adres, pod który przyniesiesz buty, wyślemy Ci e-mailem przed wizytą.',
     // table labels
     ref: 'Numer referencyjny', when: 'Termin', service: 'Usługa', plan: 'Plan', amount: 'Kwota', toPay: 'Do zapłaty w studiu', paid: 'Zapłacono',
     item: 'Cena pary', auth: 'Opłata za weryfikację', ship: 'Wysyłka', total: 'Razem', commission: 'Prowizja ShoeLab',
@@ -103,7 +103,7 @@ export default {
   bookingReserved: {
     s: 'Zarezerwowano Twój termin w ShoeLab — {ref}',
     b: ['Cześć, {name}!', 'Twój termin w ShoeLab jest zarezerwowany.', '%rows', '%dropoff',
-      'Chcesz coś zmienić? Po prostu odpowiedz na tę wiadomość albo napisz do nas na WhatsAppie: https://wa.me/491772258878.', '{signoff}'],
+      'Chcesz coś zmienić? Po prostu odpowiedz na tę wiadomość albo napisz do nas na Instagramie: https://ig.me/m/shoelab.brmn.', '{signoff}'],
   },
   bookingRequested: {
     s: 'Twoja prośba o rezerwację w ShoeLab — {ref}',
@@ -114,7 +114,7 @@ export default {
   bookingPaid: {
     s: 'Płatność potwierdzona — Twoja wizyta w ShoeLab {ref}',
     b: ['Cześć, {name}!', 'Otrzymaliśmy Twoją płatność, a wizyta jest potwierdzona.', '%rows', '%dropoff',
-      'Większość zabiegów kończymy w ciągu 48 godzin.', 'Masz pytania? Odpowiedz na tę wiadomość albo napisz do nas na WhatsAppie: https://wa.me/491772258878.', '{signoff}'],
+      'Większość zabiegów kończymy w ciągu 48 godzin.', 'Masz pytania? Odpowiedz na tę wiadomość albo napisz do nas na Instagramie: https://ig.me/m/shoelab.brmn.', '{signoff}'],
   },
 
   /* ── account ──────────────────────────────────────────────────────── */

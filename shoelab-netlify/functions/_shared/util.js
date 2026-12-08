@@ -261,7 +261,7 @@ export function dropoffInstructions(env) {
   const addr = String(env.DROPOFF_ADDRESS || '').trim();
   return addr
     ? 'Drop-off address:\n  ' + addr.replace(/\s*\n\s*/g, '\n  ') + '\n'
-    : 'We will send you the exact drop-off address on WhatsApp before your appointment.\n';
+    : 'We will email you the exact drop-off address before your appointment.\n';
 }
 
 export function notifyAddress(env) {

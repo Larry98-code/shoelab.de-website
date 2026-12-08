@@ -65,8 +65,8 @@ export default {
     footer: 'ShoeLab · Sneaker care studio · Bremen',
     footerVault: 'ShoeLab Vault · authenticated sneaker resale by ShoeLab, Bremen',
     replyHint: 'Questions? Just reply to this email.',
-    whatsapp: 'You can also message us on WhatsApp: https://wa.me/491772258878.',
-    dropoffTitle: 'Drop-off address:', dropoffLater: 'We will send you the exact drop-off address on WhatsApp before your appointment.',
+    instagram: 'You can also send us a DM on Instagram: https://ig.me/m/shoelab.brmn.',
+    dropoffTitle: 'Drop-off address:', dropoffLater: 'We will email you the exact drop-off address before your appointment.',
     // table labels
     ref: 'Reference', when: 'When', service: 'Service', plan: 'Plan', amount: 'Amount', toPay: 'To pay at the studio', paid: 'Paid',
     item: 'Item', auth: 'Authentication', ship: 'Shipping', total: 'Total', commission: 'ShoeLab commission',
@@ -85,7 +85,7 @@ export default {
     liveNextFixed: 'What happens next: buyers can buy it straight away. When it sells, we email you at once; you then ship within three working days and are paid once the buyer has it.',
     liveNextOffers: 'What happens next: buyers can buy it straight away or make you an offer, which you accept, decline or counter in My Vault. When it sells, we email you at once; you then ship within three working days and are paid once the buyer has it.',
     liveNextAuction: 'What happens next: the auction runs until {ends}. We email you as soon as it ends with a winner; you then ship within three working days and are paid once the buyer has it.',
-    liveShare: 'Tip: share your listing link on Instagram or WhatsApp — pairs that get shared sell faster.',
+    liveShare: 'Tip: share your listing link on Instagram or with friends — pairs that get shared sell faster.',
     livePhoto: 'Our specialists checked your photos, so it carries the Photo Verified badge.',
     paidNextLab: 'The seller now posts the pair to our lab. A specialist authenticates it before it travels on to you.',
     paidNextPhoto: 'The seller now posts the pair to you. You will get the tracking number by email.',
@@ -106,7 +106,7 @@ export default {
   bookingReserved: {
     s: 'Your ShoeLab booking is reserved — {ref}',
     b: ['Hi {name},', 'Your slot at ShoeLab is reserved.', '%rows', '%dropoff',
-      'Need to change anything? Just reply to this email or message us on WhatsApp: https://wa.me/491772258878.', '{signoff}'],
+      'Need to change anything? Just reply to this email or message us on Instagram: https://ig.me/m/shoelab.brmn.', '{signoff}'],
   },
   bookingRequested: {
     s: 'Your ShoeLab booking request — {ref}',
@@ -117,7 +117,7 @@ export default {
   bookingPaid: {
     s: 'Payment confirmed — your ShoeLab appointment {ref}',
     b: ['Hi {name},', 'Your payment went through and your appointment is confirmed.', '%rows', '%dropoff',
-      'Most treatments are done within 48 hours.', 'Questions? Reply here or message us on WhatsApp: https://wa.me/491772258878.', '{signoff}'],
+      'Most treatments are done within 48 hours.', 'Questions? Reply here or message us on Instagram: https://ig.me/m/shoelab.brmn.', '{signoff}'],
   },
 
   /* ── account ──────────────────────────────────────────────────────── */

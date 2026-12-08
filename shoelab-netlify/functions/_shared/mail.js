@@ -63,9 +63,10 @@ function fill(str, lang, words, params, depth) {
 }
 
 // A web address in an (already escaped) paragraph becomes a link, in one pass
-// so a link is never rewritten twice. 'on WhatsApp: https://wa.me/…' reads
-// 'on WhatsApp' with the word itself the link; a full stop after an address
-// stays text.
+// so a link is never rewritten twice. 'on Instagram: https://ig.me/m/shoelab.brmn'
+// reads 'on Instagram (@shoelab.brmn)', the word itself (with any case ending,
+// e.g. Polish 'na Instagramie') the link to a direct message; a full stop
+// after an address stays text.
 const LINK = 'style="color:#CC1111;font-weight:600;"';
 function linkify(h) {
   return h.replace(/(WhatsApp[\p{L}]*)(?:\u00a0| )?: (https:\/\/wa\.me\/\d+)|(https:\/\/[^\s<"]+?)([.,!?)]*)(?=\s|$|<)/gu,
