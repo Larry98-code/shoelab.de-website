@@ -69,9 +69,9 @@ function fill(str, lang, words, params, depth) {
 // after an address stays text.
 const LINK = 'style="color:#CC1111;font-weight:600;"';
 function linkify(h) {
-  return h.replace(/(WhatsApp[\p{L}]*)(?:\u00a0| )?: (https:\/\/wa\.me\/\d+)|(https:\/\/[^\s<"]+?)([.,!?)]*)(?=\s|$|<)/gu,
-    (m, word, wa, url, tail) => word
-      ? '<a href="' + wa + '" ' + LINK + '>' + word + '</a>'
+  return h.replace(/(Instagram[\p{L}]*)(?:\u00a0| )?: (https:\/\/ig\.me\/m\/([\w.]*\w))|(https:\/\/[^\s<"]+?)([.,!?)]*)(?=\s|$|<)/gu,
+    (m, word, dm, handle, url, tail) => word
+      ? '<a href="' + dm + '" ' + LINK + '>' + word + '</a> (@' + handle + ')'
       : '<a href="' + url + '" ' + LINK + '>' + url.replace(/^https:\/\//, '') + '</a>' + tail);
 }
 

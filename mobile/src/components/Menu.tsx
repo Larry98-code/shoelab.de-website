@@ -11,6 +11,7 @@ import { BlurView } from 'expo-blur';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { API } from '../lib/api';
+import { INSTAGRAM_DM } from '../lib/links';
 import { LANGS, LANG_NAMES, useI18n } from '../lib/i18n';
 import { C, F, R, SHADOW } from '../theme';
 import { Icon } from './Icon';
@@ -84,6 +85,7 @@ function Menu({ onClose }: { onClose: () => void }) {
             <Icon name="chevron" size={14} color={C.goldHi} />
           </Pressable>
 
+          <MenuItem icon="instagram" label="Instagram" sub="@shoelab.brmn" onPress={() => close(() => Linking.openURL(INSTAGRAM_DM).catch(() => {}))} />
           <MenuItem icon="mail" label={t('homeEmail')} sub="Shoelab.de@gmail.com" onPress={() => close(() => Linking.openURL(EMAIL))} />
 
           <View style={s.rule} />

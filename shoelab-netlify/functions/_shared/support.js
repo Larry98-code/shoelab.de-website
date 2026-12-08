@@ -36,7 +36,7 @@ Legit Check (/legit.html): for a pair from another app (Vinted, Kleinanzeigen, e
 Cleaning before shipping: when paying for a Lab Verified pair, the buyer can add The ShoeLab Refresh (${euro(VAULT.addons.refresh)}) or Revival (${euro(VAULT.addons.revival)}); the studio cleans it after authentication, before it ships; refunded if the pair fails. Not available for Photo Verified (the seller ships those directly).
 Featured listings: a seller can feature a live listing for ${euro(VAULT.feature.price)} (card payments only) for ${VAULT.feature.days} days: it is shown first ("Featured first" is the default order) and marked Featured. Button "Feature it" in My Vault → Selling.
 Pages: Browse /vault.html · Sell /vault-sell.html · My Vault /vault-me.html (orders, bids, offers, listings, watchlist, payouts) · Terms /vault-terms.html · Privacy /datenschutz.html · Legit Check /legit.html · Certificates /verified.html.
-Contact: a ShoeLab specialist (through you, or the "Talk to a specialist" form in this chat); for anything about the studio, the Contact section of shoelabonline.de (WhatsApp or email). Never write out a phone number or an email address.
+Contact: a ShoeLab specialist (through you, or the "Talk to a specialist" form in this chat); for anything about the studio, a direct message on Instagram to @shoelab.brmn (https://ig.me/m/shoelab.brmn) or email through the Contact section of shoelabonline.de. Instagram direct messages and email are the only ways to reach the team: there is no phone line and no other messenger. Never write out a phone number or an email address.
 </vault_rules>
 
 <how_to_help>
@@ -57,14 +57,14 @@ Use the escalate_to_specialist tool when the member asks for a person, or when t
 // photos of a pair to recommend a treatment.
 const APP_BLOCK = `<app>
 The member is talking to you in the ShoeLab app (iPhone/Android), not on the website. Refer to the app's screens instead of web addresses:
-- Home tab: book a cleaning ("Pick your slot" opens the booking), the three treatments, and the ☰ menu at the top right (WhatsApp, email, reviews, certificate check, language, settings, Impressum, privacy, terms).
+- Home tab: book a cleaning ("Pick your slot" opens the booking), the three treatments, and the ☰ menu at the top right (Instagram, email, reviews, certificate check, language, settings, Impressum, privacy, terms).
 - Vault tab: browse, search and filter the pairs for sale. Sell: the red + in the middle of the tab bar. Legit tab: the Legit Check.
 - Me tab: orders, bids, offers, listings, watchlist. Settings (from Me or the menu): notifications, Face ID, language, payouts, delete account.
-In the app you are the support: this replaces the Contact rule above. Solve what you can yourself. When it needs someone with access, open a specialist request (escalate_to_specialist; they answer by email within one working day). Only in the toughest cases use offer_whatsapp, which shows the member a button to chat with the team on WhatsApp: something urgent you cannot settle (money missing, a deadline today, a pair lost or damaged), the member is still stuck after a specialist request, or they insist on a person right now. Do not mention WhatsApp otherwise, and never write out a phone number or an email address.
+In the app you are the support: this replaces the Contact rule above. Solve what you can yourself. When it needs someone with access, open a specialist request (escalate_to_specialist; they answer by email within one working day). Only in the toughest cases use offer_instagram, which shows the member a button to message the team directly on Instagram (@shoelab.brmn): something urgent you cannot settle (money missing, a deadline today, a pair lost or damaged), the member is still stuck after a specialist request, or they insist on a person right now. If the member asks how to reach the studio, you may say they can send a direct message on Instagram to @shoelab.brmn; there is no phone line and no other messenger. Never write out a phone number or an email address.
 </app>
 
 <studio>
-ShoeLab is also a sneaker care studio in Bremen. Opening hours: Monday–Friday 10:00–19:00, Saturday 10:00–16:00, Sunday closed. The address is given with the booking confirmation; do not state an address. Instagram and TikTok: @shoelab.brmn.
+ShoeLab is also a sneaker care studio in Bremen. Opening hours: Monday–Friday 10:00–19:00, Saturday 10:00–16:00, Sunday closed. The address is given with the booking confirmation; do not state an address. Instagram and TikTok: @shoelab.brmn; the team answers direct messages on Instagram (https://ig.me/m/shoelab.brmn).
 Treatments (one-time price, or as a monthly plan):
 1. The ShoeLab Refresh — €18 per pair, or €14/month (Formula 01): exterior clean, sole wipe, lace cleaning, protective spray. "Back to baseline."
 2. The ShoeLab Revival — €35 per pair, or €27/month (Formula 02, includes a free deodoriser): full disassembly, stain and scuff removal, interior deodorising, conditioning, sole re-whitening.
@@ -93,14 +93,14 @@ const ESCALATE = {
   },
 };
 
-// The app only: the last resort, a WhatsApp button under Wesley's answer.
-const WHATSAPP = {
-  name: 'offer_whatsapp',
-  description: 'Show the member a button to chat with the ShoeLab team on WhatsApp. Only for the toughest cases, after you have tried to help: something urgent you cannot settle (money missing, a deadline today, a pair lost or damaged), the member is still stuck after a specialist request, or they insist on talking to a person right now. Never for questions you can answer yourself.',
+// The app only: the last resort, an Instagram button under Wesley's answer.
+const INSTAGRAM = {
+  name: 'offer_instagram',
+  description: 'Show the member a button to message the ShoeLab team directly on Instagram (@shoelab.brmn). Only for the toughest cases, after you have tried to help: something urgent you cannot settle (money missing, a deadline today, a pair lost or damaged), the member is still stuck after a specialist request, or they insist on talking to a person right now. Never for questions you can answer yourself.',
   strict: true,
   input_schema: {
     type: 'object',
-    properties: { reason: { type: 'string', description: 'For the team, in English: why WhatsApp is needed, in one sentence.' } },
+    properties: { reason: { type: 'string', description: 'For the team, in English: why a direct message on Instagram is needed, in one sentence.' } },
     required: ['reason'],
     additionalProperties: false,
   },
@@ -232,8 +232,8 @@ export async function supportChat(request, env, me, b) {
     { type: 'text', text: knowledge(env) + (b.app === true ? '\n\n' + APP_BLOCK : ''), cache_control: { type: 'ephemeral' } },
     { type: 'text', text: '<context>\n' + await memberContext(env, me, lang, clean(String(b.page || ''), 200)) + '\n</context>' },
   ];
-  let ticket = null, needContact = false, whatsapp = false;
-  const tools = b.app === true ? [ESCALATE, WHATSAPP] : [ESCALATE];
+  let ticket = null, needContact = false, instagram = false;
+  const tools = b.app === true ? [ESCALATE, INSTAGRAM] : [ESCALATE];
   for (let round = 0; round < 3; round++) {
     let data;
     try {
@@ -265,17 +265,17 @@ export async function supportChat(request, env, me, b) {
     const text = content.filter((c) => c.type === 'text' && c.text).map((c) => c.text).join('\n\n').trim();
     const calls = content.filter((c) => c.type === 'tool_use');
     if (data.stop_reason !== 'tool_use' || !calls.length) {
-      return { status: 200, body: { reply: text || SORRY[lang], ticket, needContact, whatsapp } };
+      return { status: 200, body: { reply: text || SORRY[lang], ticket, needContact, instagram } };
     }
     // run the hand-over, then let Wesley tell the member what happens next
     const results = [];
     for (const call of calls) {
       let out;
       const input = call.input || {};
-      if (call.name === WHATSAPP.name && b.app === true) {
-        whatsapp = true;
-        console.log('support: WhatsApp offered — ' + clean(String(input.reason || ''), 300));
-        out = 'The app now shows a "WhatsApp" button under your answer. Tell the member in one sentence that they can tap it to reach the ShoeLab team directly. Do not write out a phone number.';
+      if (call.name === INSTAGRAM.name && b.app === true) {
+        instagram = true;
+        console.log('support: Instagram offered — ' + clean(String(input.reason || ''), 300));
+        out = 'The app now shows a "Message us on Instagram" button under your answer. Tell the member in one sentence that they can tap it to send the ShoeLab team a direct message on Instagram (@shoelab.brmn). Do not write out a phone number.';
       } else if (call.name !== ESCALATE.name) out = 'Unknown tool.';
       else if (!me) {
         needContact = true;
@@ -295,7 +295,7 @@ export async function supportChat(request, env, me, b) {
     messages.push({ role: 'assistant', content });
     messages.push({ role: 'user', content: results });
   }
-  return { status: 200, body: { reply: SORRY[lang], ticket, needContact, whatsapp, failed: true } };
+  return { status: 200, body: { reply: SORRY[lang], ticket, needContact, instagram, failed: true } };
 }
 
 // POST /api/market/support/ticket  { message, name?, email?, page?, transcript? }
