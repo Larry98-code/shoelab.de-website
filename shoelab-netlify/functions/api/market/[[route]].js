@@ -1033,6 +1033,14 @@ async function getQueue({ request, env }) {
   stats.admin = isAdmin(env, me);
   stats.connect = connectOn(env);
   stats.labCheck = checkSettings(env);
+  // the Overview's charts: orders and new listings per day for 30 days, and every order by status
+  try {
+    const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+    const perDay = async (table) => ((await env.DB.prepare(
+      `SELECT substr(created_at, 1, 10) AS d, COUNT(*) AS n FROM ${table} WHERE created_at >= ? GROUP BY d`).bind(since).all()).results || []);
+    stats.days = { orders: await perDay('mk_orders'), listings: await perDay('mk_listings') };
+    stats.orderStates = (await env.DB.prepare('SELECT status, COUNT(*) AS n FROM mk_orders GROUP BY status').all()).results || [];
+  } catch (e) { stats.days = null; stats.orderStates = null; }
   // pairs the Lab Check put live by itself lately, so a person still sees them
   const auto = await env.DB.prepare(
     `SELECT e.listing_id AS id, e.created_at AS at, l.brand, l.model, l.size, c.confidence FROM mk_events e
