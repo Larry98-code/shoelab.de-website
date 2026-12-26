@@ -11,13 +11,13 @@
   var S = w.SLV, t = S.t, esc = S.esc, money = S.money;
   var $ = function (id) { return d.getElementById(id); };
   // tabs by address: #orders, #members/12 (a member's page), …
-  var TABS = ['review', 'legit', 'orders', 'support', 'reviews', 'members', 'listings', 'reports', 'activity', 'controls', 'news'];
+  var TABS = ['overview', 'review', 'legit', 'orders', 'support', 'reviews', 'members', 'listings', 'reports', 'activity', 'controls', 'news'];
   var ADMIN_TABS = ['members', 'listings', 'reports', 'activity', 'controls', 'news'];
   function fromHash() {
     var h = (w.location.hash || '').slice(1).split('/');
     return { tab: TABS.indexOf(h[0]) !== -1 ? h[0] : null, id: h[1] ? +h[1] : null };
   }
-  var data = null, tab = fromHash().tab || 'review', timer = null;
+  var data = null, tab = fromHash().tab || 'overview', timer = null;
   var ordersMode = 'queue';  // the console's queue, or every order (admins)
   var shown = null;          // the admin view on screen, so the minute refresh leaves it alone
   var rv = null;            // reviews, satisfaction and ideas (reviews/queue)
@@ -39,6 +39,7 @@
     });
   }
   function gate(icon, tk, pk, signIn, text) {
+    searchText();
     $('labBody').innerHTML = '<div class="v-empty">' + S.ico(icon) + '<h3>' + esc(t(tk)) + '</h3><p>' + esc(text || t(pk)) + '</p>' +
       (signIn ? '<div class="v-btn-row"><button type="button" class="v-btn" id="labSignIn">' + esc(t('signIn')) + '</button></div>' : '') + '</div>';
     if (signIn) $('labSignIn').onclick = function () { S.requireAuth().then(function (u) { if (u) load(); }); };
@@ -448,9 +449,181 @@
     step();
   }
 
+
+  /* ── the console's look: sidebar, number cards, Overview, search ──── */
+  var RM = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lastTab = null, kpiSeen = false, ovRange = 30;
+  var ST_COLOR = { delivered: '#22c55e', shipped: '#c9d4e2', verified: '#f3d77a', in_lab: '#d4af37', to_lab: '#9c7a1e', paid: '#5b8def',
+    awaiting_payment: '#6b6b6b', disputed: '#ff2a2a', failed: '#b31b1b', cancelled: '#444', refunded: '#8c8c8c' };
+  function initials(n) { return String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function (x) { return x.charAt(0); }).join('').toUpperCase() || '?'; }
+  function kpi(o) {
+    var el = o.k ? 'button' : 'div', num = typeof o.n === 'number';
+    return '<' + el + (o.k ? ' type="button" data-tab="' + o.k + '"' : '') + ' class="lab-kpi' + (o.alert ? ' alert' + (o.bad ? ' bad' : '') : '') + '">' +
+      '<span class="ic ' + (o.c || '') + '">' + S.ico(o.i) + '</span>' + (o.tag ? '<span class="tag ' + (o.tc || '') + '">' + esc(o.tag) + '</span>' : '') +
+      '<b' + (num ? ' data-n="' + o.n + '"' : '') + '>' + (num ? S.num(o.n) : o.n) + '</b><span>' + esc(o.label) + '</span></' + el + '>';
+  }
+  function countUp(root) {
+    if (RM || !root) return;
+    root.querySelectorAll('b[data-n]').forEach(function (b) {
+      var n = +b.getAttribute('data-n'); if (!(n > 1)) return;
+      var t0 = w.performance.now();
+      (function f(now) { var p = Math.min(1, (now - t0) / 700); b.textContent = S.num(Math.round(n * (1 - Math.pow(1 - p, 3)))); if (p < 1) w.requestAnimationFrame(f); })(t0);
+    });
+  }
+  function sideHtml(c) {
+    var me = S.me() || {};
+    var nb = function (k, icon, label, n, hot) {
+      return '<button type="button" data-tab="' + k + '" class="' + (tab === k ? 'on' : '') + '"' + (tab === k ? ' aria-current="page"' : '') + '>' + S.ico(icon) +
+        '<span>' + esc(label) + '</span>' + (n ? '<b class="' + (hot ? 'hot' : '') + '">' + S.num(n) + '</b>' : '') + '</button>';
+    };
+    return '<p class="lab-side-h">' + esc(t('ovGroupLab')) + '</p>' +
+      nb('overview', 'grid', t('tabOverview'), 0) + nb('review', 'eye', t('tabReview'), c.review, true) + nb('legit', 'shield', t('tabLegit'), c.legit, true) +
+      nb('orders', 'box', t('tabOrders'), c.orders, true) + nb('support', 'chat', t('tabSupport'), c.support, true) + nb('reviews', 'star', t('tabReviews'), c.reviews) +
+      (w.SLVAdmin ? nb('reports', 'flag', t('tabReports'), c.reports, true) : '') +
+      (w.SLVAdmin && isAdmin() ? '<p class="lab-side-h">' + esc(t('ovGroupAdmin')) + '</p>' + nb('members', 'user', t('tabMembers'), 0) + nb('listings', 'tag', t('tabListings'), 0) +
+        nb('activity', 'clock', t('tabActivity'), 0) + nb('controls', 'settings', t('tabControls'), 0) + nb('news', 'bolt', t('tabNews'), 0) : '') +
+      '<div class="lab-who"><span class="lab-av" aria-hidden="true">' + esc(initials(me.name)) + '</span><div><b>' + esc(me.name || me.email || '') + '</b><small>' +
+        esc(t(isAdmin() ? 'ovRoleAdmin' : 'ovRoleSpec')) + '</small></div></div>';
+  }
+  function smooth(p) {
+    if (p.length < 3) return 'M' + p.map(function (q) { return q[0] + ',' + q[1]; }).join(' L');
+    var dd = 'M' + p[0][0] + ',' + p[0][1];
+    for (var i = 0; i < p.length - 1; i++) {
+      var a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      dd += ' C' + (b[0] + (c[0] - a[0]) / 6).toFixed(1) + ',' + Math.min(170, b[1] + (c[1] - a[1]) / 6).toFixed(1) + ' ' +
+        (c[0] - (e[0] - b[0]) / 6).toFixed(1) + ',' + Math.min(170, c[1] - (e[1] - b[1]) / 6).toFixed(1) + ' ' + c[0].toFixed(1) + ',' + c[1].toFixed(1);
+    }
+    return dd;
+  }
+  function drawChart() {
+    var el = $('ovChart'), s = (data && data.stats) || {};
+    if (!el) return;
+    if (!s.days) { el.innerHTML = '<p class="v-note">' + esc(t('ovNoData')) + '</p>'; return; }
+    var pick = function (list, k) { var f = (list || []).filter(function (x) { return x.d === k; })[0]; return f ? f.n : 0; };
+    var days = [];
+    for (var i = ovRange - 1; i >= 0; i--) { var k = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); days.push({ d: k, o: pick(s.days.orders, k), l: pick(s.days.listings, k) }); }
+    var sum = days.reduce(function (a, x) { return a + x.o; }, 0);
+    $('ovSum').textContent = S.num(sum); $('ovSub').textContent = t('ovSum', { n: ovRange });
+    d.querySelectorAll('#ovSeg button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-ovr') === ovRange); });
+    var W = el.clientWidth && el.clientWidth < 520 ? 360 : 600, H = 200, T = 14, B = 170, n = days.length;
+    var max = Math.max(4, Math.max.apply(null, days.map(function (x) { return Math.max(x.o, x.l); })));
+    max = Math.ceil(max / 2) * 2;
+    var px = function (j) { return n < 2 ? W / 2 : j * W / (n - 1); }, py = function (v) { return B - v / max * (B - T); };
+    var po = days.map(function (x, j) { return [px(j), py(x.o)]; }), pl = days.map(function (x, j) { return [px(j), py(x.l)]; });
+    var lo = smooth(po), ll = smooth(pl), lab = function (j) { var p = days[j].d.split('-'); return p[2] + '.' + p[1] + '.'; };
+    var grid = [0, 0.5, 1].map(function (f) { var y = py(max * f); return '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 5"/><text x="4" y="' + (y - 5) + '">' + Math.round(max * f) + '</text>'; }).join('');
+    var xl = [0, Math.floor((n - 1) / 2), n - 1].map(function (j, q) { return '<text x="' + px(j) + '" y="' + (H - 4) + '" text-anchor="' + ['start', 'middle', 'end'][q] + '">' + lab(j) + '</text>'; }).join('');
+    var anim = function (dur) { return RM ? '' : ' style="stroke-dasharray:1;animation:lab-draw ' + dur + 's cubic-bezier(.2,.75,.2,1) both"'; };
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t('ovChartT')) + '"><defs>' +
+      '<linearGradient id="ovGa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2020" stop-opacity=".35"/><stop offset="1" stop-color="#ff2020" stop-opacity="0"/></linearGradient></defs>' +
+      grid + xl + '<path d="' + lo + ' L' + W + ',' + B + ' L0,' + B + ' Z" fill="url(#ovGa)"' + (RM ? '' : ' style="animation:lab-fade .9s ease both"') + '/>' +
+      '<path d="' + ll + '" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5" opacity=".9"/>' +
+      '<path d="' + lo + '" fill="none" stroke="#ff2a2a" stroke-width="2.6" stroke-linecap="round" pathLength="1"' + anim(1.2) + '/>' +
+      '<line id="ovG" y1="' + T + '" y2="' + B + '" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 3" opacity="0"/>' +
+      '<circle id="ovD" r="5" fill="#0a0a0a" stroke="#ff2a2a" stroke-width="2.5" opacity="0"/></svg><div class="lab-tip" id="ovT"></div>';
+    var svg = el.querySelector('svg'), tip = $('ovT'), g = $('ovG'), dot = $('ovD');
+    var move = function (cx) {
+      var r = svg.getBoundingClientRect(), j = Math.max(0, Math.min(n - 1, Math.round((cx - r.left) / r.width * (n - 1))));
+      g.setAttribute('x1', po[j][0]); g.setAttribute('x2', po[j][0]); g.setAttribute('opacity', 1);
+      dot.setAttribute('cx', po[j][0]); dot.setAttribute('cy', po[j][1]); dot.setAttribute('opacity', 1);
+      tip.style.left = (po[j][0] / W * r.width) + 'px'; tip.style.top = (po[j][1] / H * r.height) + 'px'; tip.style.opacity = 1;
+      tip.textContent = t('ovTip', { date: lab(j), o: days[j].o, l: days[j].l });
+    };
+    svg.addEventListener('mousemove', function (e) { move(e.clientX); });
+    svg.addEventListener('touchstart', function (e) { move(e.touches[0].clientX); }, { passive: true });
+    svg.addEventListener('mouseleave', function () { tip.style.opacity = 0; g.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); });
+  }
+  function donutHtml(list) {
+    list = (list || []).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; });
+    var tot = list.reduce(function (a, x) { return a + x.n; }, 0);
+    if (!tot) return '<p class="v-note">' + esc(t('ovStatesNone')) + '</p>';
+    var R = 52, C = 2 * Math.PI * R, off = 0, gap = list.length > 1 ? 3 : 0;
+    var arcs = list.map(function (x) {
+      var len = x.n / tot * C, col = ST_COLOR[x.status] || '#777';
+      var s = '<circle cx="70" cy="70" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="15" stroke-linecap="round" stroke-dasharray="' + Math.max(0.1, len - gap).toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>';
+      off += len; return s;
+    }).join('');
+    return '<div class="lab-donut"><svg viewBox="0 0 140 140" role="img" aria-label="' + esc(t('ovStatesT')) + '"><circle cx="70" cy="70" r="' + R + '" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="15"/>' + arcs +
+      '<text x="70" y="70" text-anchor="middle" font-size="30" fill="#fff" font-family="Bebas Neue, Arial Black, sans-serif">' + S.num(tot) + '</text>' +
+      '<text x="70" y="88" text-anchor="middle" font-size="10" fill="#8c8c8c" font-family="Inter, sans-serif" letter-spacing="1.5">' + esc(t('ovOrdersShort')) + '</text></svg>' +
+      '<div class="lab-lg">' + list.map(function (x) {
+        return '<div><i style="background:' + (ST_COLOR[x.status] || '#777') + '"></i><span>' + esc(t('os_' + x.status)) + '</span><b>' + S.num(x.n) + ' <small style="color:#8c8c8c;font-weight:400;">' + Math.round(x.n / tot * 100) + '%</small></b></div>';
+      }).join('') + '</div></div>';
+  }
+  function overviewHtml(s, c) {
+    var me = S.me() || {}, first = String(me.name || '').split(' ')[0], h = new Date().getHours();
+    var hi = first ? t(h >= 5 && h < 12 ? 'ovMorning' : h >= 12 && h < 18 ? 'ovAfternoon' : 'ovEvening', { name: first }) : t('labTitle');
+    var row = function (k, icon, label, n) { return '<button type="button" data-tab="' + k + '">' + S.ico(icon) + '<span>' + esc(label) + '</span>' + (n ? '<b class="hot">' + S.num(n) + '</b>' : '<em>0</em>') + '</button>'; };
+    var any = c.review + c.legit + c.orders + c.support + c.reviews + (w.SLVAdmin ? c.reports : 0);
+    return '<h2 class="lab-hi">' + esc(hi) + '</h2><p>' + esc(any ? t('ovWaiting', { n: S.num(any) }) : t('ovAllDone')) + '</p>' +
+      '<div class="lab-ov">' +
+        '<section class="lab-card"><div class="lab-card-h"><div><h3>' + esc(t('ovChartT')) + '</h3><div class="lab-big"><b id="ovSum">0</b><span id="ovSub"></span></div>' +
+          '<div class="lab-legend"><span><i style="background:#ff2a2a"></i>' + esc(t('ovOrders')) + '</span><span><i style="background:#d4af37"></i>' + esc(t('ovListings')) + '</span></div></div><span class="sp"></span>' +
+          '<div class="lab-seg" id="ovSeg">' + [7, 14, 30].map(function (k) { return '<button type="button" data-ovr="' + k + '">' + esc(t('ovDays', { n: k })) + '</button>'; }).join('') + '</div></div>' +
+          '<div class="lab-chart" id="ovChart"></div></section>' +
+        '<section class="lab-card"><h3 style="margin-bottom:1rem;">' + esc(t('ovStatesT')) + '</h3>' + donutHtml(s.orderStates) + '</section>' +
+        '<section class="lab-card"><h3>' + esc(t('ovWorkT')) + '</h3><div class="lab-work">' +
+          row('review', 'eye', t('tabReview'), c.review) + row('legit', 'shield', t('tabLegit'), c.legit) + row('orders', 'box', t('tabOrders'), c.orders) +
+          row('support', 'chat', t('tabSupport'), c.support) + row('reviews', 'star', t('tabReviews'), c.reviews) + (w.SLVAdmin ? row('reports', 'flag', t('tabReports'), c.reports) : '') +
+        '</div></section>' +
+        '<section class="lab-card"><h3 style="margin-bottom:.6rem;">' + esc(t('lcTitle')) + '</h3>' + labStateHtml(s) + '</section>' +
+      '</div>';
+  }
+  function goTab(k) {
+    keepDrafts(); tab = k; shown = null;
+    try { w.history.replaceState(null, '', w.location.pathname + '#' + k); } catch (e) {}
+    render();
+    var b = $('labBody'); if (b && b.getBoundingClientRect().top < 0) w.scrollTo({ top: b.getBoundingClientRect().top + w.scrollY - 100, behavior: RM ? 'auto' : 'smooth' });
+  }
+  function palItems() {
+    var it = [], pg = function (k, icon, label) { it.push({ k: k, i: icon, l: label, kind: t('ovPage') }); };
+    pg('overview', 'grid', t('tabOverview')); pg('review', 'eye', t('tabReview')); pg('legit', 'shield', t('tabLegit')); pg('orders', 'box', t('tabOrders'));
+    pg('support', 'chat', t('tabSupport')); pg('reviews', 'star', t('tabReviews'));
+    if (w.SLVAdmin && data) pg('reports', 'flag', t('tabReports'));
+    if (w.SLVAdmin && data && isAdmin()) { pg('members', 'user', t('tabMembers')); pg('listings', 'tag', t('tabListings')); pg('activity', 'clock', t('tabActivity')); pg('controls', 'settings', t('tabControls')); pg('news', 'bolt', t('tabNews')); }
+    it.push({ a: 'refresh', i: 'refresh', l: t('refresh'), kind: t('ovAction') });
+    it.push({ h: '/vault.html', i: 'vault', l: t('ovOpenVault'), kind: t('ovAction') });
+    it.push({ h: '/account.html', i: 'settings', l: t('ovAccount'), kind: t('ovAction') });
+    return it;
+  }
+  function searchText() { var q = $('labQ'); if (q) { q.placeholder = t('ovSearch'); q.setAttribute('aria-label', t('ovSearch')); } }
+  function initSearch() {
+    var q = $('labQ'), pal = $('labPal'), kb = $('labKbd'); if (!q) return;
+    var cur = 0, list = [];
+    searchText();
+    if (kb) kb.textContent = /Mac|iPhone|iPad/.test(w.navigator.platform || w.navigator.userAgent) ? '⌘ K' : 'Ctrl K';
+    var close = function () { pal.hidden = true; cur = 0; };
+    var pick = function (x) {
+      if (!x) return; q.value = ''; close(); q.blur();
+      if (x.k) { if (data) goTab(x.k); } else if (x.a === 'refresh') load(); else if (x.h) w.location.href = x.h;
+    };
+    var draw = function () {
+      var s = q.value.trim().toLowerCase();
+      list = palItems().filter(function (x) { return !s || x.l.toLowerCase().indexOf(s) !== -1; });
+      if (cur >= list.length) cur = 0;
+      pal.innerHTML = list.length ? list.map(function (x, i) {
+        return '<a role="option" data-i="' + i + '" class="' + (i === cur ? 'on' : '') + '" aria-selected="' + (i === cur) + '">' + S.ico(x.i) + '<span>' + esc(x.l) + '</span><small>' + esc(x.kind) + '</small></a>';
+      }).join('') : '<div class="none">' + esc(t('ovNone', { q: q.value })) + '</div>';
+      pal.hidden = false;
+    };
+    q.addEventListener('focus', draw);
+    q.addEventListener('input', function () { cur = 0; draw(); });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (list.length) { cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length; draw(); } }
+      else if (e.key === 'Enter') { e.preventDefault(); pick(list[cur]); }
+      else if (e.key === 'Escape') { q.value = ''; close(); q.blur(); }
+    });
+    pal.addEventListener('mousedown', function (e) { var a = e.target.closest('a'); if (!a) return; e.preventDefault(); pick(list[+a.getAttribute('data-i')]); });
+    q.addEventListener('blur', function () { setTimeout(close, 120); });
+    d.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K') && q.offsetParent) { e.preventDefault(); q.focus(); q.select(); }
+    });
+  }
+
   function isAdmin() { return !!(data && data.stats && data.stats.admin); }
   function adminView() { return ADMIN_TABS.indexOf(tab) !== -1 || (tab === 'orders' && ordersMode === 'all'); }
   function render(quiet) {
+    searchText();
     var s = data.stats || {};
     // only specialists who are admins see the admin tabs (reports: every specialist)
     if (ADMIN_TABS.indexOf(tab) !== -1 && tab !== 'reports' && !isAdmin()) tab = 'review';
@@ -463,19 +636,28 @@
       return '<button type="button" role="tab" data-tab="' + k + '" class="' + (tab === k ? 'on' : '') + '" aria-selected="' + (tab === k ? 'true' : 'false') + '">' + esc(label) + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
     };
     var mf = s.mail_failures && s.mail_failure_last;
-    if (!$('labHead')) $('labBody').innerHTML = '<div id="labHead"></div><div id="labMain"></div>';
+    var cnt = { review: data.review.length, legit: legitOpen, orders: needs, support: openTickets, reviews: rv ? rv.pending.length + rv.stats.newIdeas : 0, reports: s.reports || 0 };
+    var calm = !!quiet && lastTab === tab;   // the minute refresh: new numbers, no replayed animations
+    if (!$('labHead')) {
+      $('labBody').innerHTML = '<div class="lab-shell"><aside class="lab-side" id="labSide" aria-label="' + esc(t('labTitle')) + '"></aside><div class="lab-pane"><div id="labHead"></div><div id="labMain"></div></div></div>';
+      kpiSeen = false;
+    }
+    $('labSide').innerHTML = sideHtml(cnt);
     $('labHead').innerHTML =
       // emails that did not go out this week: hard to miss until it is fixed
       (mf ? '<div class="v-state bad" role="alert" style="margin-bottom:1.2rem;">' + S.ico('alert') + '<div><b>' + esc(t('mailFailT')) + '</b> ' +
         esc(t('mailFailP', { n: S.num(s.mail_failures), when: S.fmtShort(s.mail_failure_last.created_at), reason: s.mail_failure_last.reason })) +
         '<br><small>' + esc(t('mailFailHint')) + '</small></div></div>' : '') +
-      '<div class="v-stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">' +
-        stat(t('statReview'), S.num(s.review || 0)) + stat(t('statLive'), S.num(s.live || 0)) +
-        stat(t('statOpen'), S.num(s.open_orders || 0)) + stat(t('statDisputes'), S.num(s.disputes || 0)) +
-        stat(t('statRevenue'), money(s.revenue || 0)) + stat(t('statTickets'), S.num(openTickets)) +
+      '<div class="lab-kpis' + (kpiSeen ? ' still' : '') + '">' +
+        kpi({ k: 'review', i: 'eye', c: 'red', n: s.review || 0, label: t('statReview'), alert: s.review, tag: s.review ? t('kpiAct') : '', tc: 'act' }) +
+        kpi({ i: 'tag', c: 'gold', n: s.live || 0, label: t('statLive') }) +
+        kpi({ k: 'orders', i: 'box', c: 'silver', n: s.open_orders || 0, label: t('statOpen'), alert: needs, tag: needs ? t('kpiAct') : '', tc: 'act' }) +
+        kpi({ k: 'orders', i: 'alert', c: s.disputes ? 'red' : '', n: s.disputes || 0, label: t('statDisputes'), alert: s.disputes, bad: true, tag: s.disputes ? t('kpiCheck') : '', tc: 'bad' }) +
+        kpi({ i: 'euro', c: 'gold', n: money(s.revenue || 0), label: t('statRevenue') }) +
+        kpi({ k: 'support', i: 'chat', n: openTickets, label: t('statTickets'), alert: openTickets, tag: openTickets ? t('kpiAct') : '', tc: 'act' }) +
       '</div>' +
       storageHtml(s) +
-      '<div class="v-tabs" role="tablist">' + tb('review', t('tabReview'), data.review.length) + tb('legit', t('tabLegit'), legitOpen) + tb('orders', t('tabOrders'), needs) + tb('support', t('tabSupport'), openTickets) +
+      '<div class="v-tabs" role="tablist">' + tb('overview', t('tabOverview'), 0) + tb('review', t('tabReview'), data.review.length) + tb('legit', t('tabLegit'), legitOpen) + tb('orders', t('tabOrders'), needs) + tb('support', t('tabSupport'), openTickets) +
         tb('reviews', t('tabReviews'), rv ? rv.pending.length + rv.stats.newIdeas : 0) +
         (w.SLVAdmin ? tb('reports', t('tabReports'), s.reports || 0) : '') +
         (w.SLVAdmin && isAdmin() ? '<span class="v-tabs-sep" aria-hidden="true"></span>' + tb('members', t('tabMembers'), 0) + tb('listings', t('tabListings'), 0) +
@@ -488,9 +670,16 @@
       $('labMain').innerHTML = (tab === 'orders' ? ordersSwitch() : '') + '<div id="admPane" class="adm"></div>';
       if (tab === 'members') w.SLVAdmin.member(fromHash().id);
       w.SLVAdmin.show(tab === 'orders' ? 'orders' : tab, $('admPane'), { renderOrder: orderHtml });
+      afterRender(calm);
       return;
     }
     shown = null;
+    if (tab === 'overview') {
+      $('labMain').innerHTML = overviewHtml(s, cnt);
+      afterRender(calm);
+      drawChart();
+      return;
+    }
     $('labMain').innerHTML =
       (tab === 'review' ? labStateHtml(s) : '') +
       (tab === 'orders' ? ordersSwitch() : '') +
@@ -507,6 +696,16 @@
     if (w.SLVAdmin) w.SLVAdmin.seeOrders(data.orders);
     restoreDrafts();
     autoCheck();
+    var r2 = $('labToR2');
+    if (r2) r2.onclick = function () { moveToR2(r2); };
+    afterRender(calm);
+  }
+  function afterRender(calm) {
+    var m = $('labMain');
+    m.classList.remove('lab-in');
+    if (!calm && !RM) { void m.offsetWidth; m.classList.add('lab-in'); }
+    if (!kpiSeen) { countUp($('labHead')); kpiSeen = true; }
+    lastTab = tab;
     var r2 = $('labToR2');
     if (r2) r2.onclick = function () { moveToR2(r2); };
   }
@@ -565,11 +764,11 @@
     if (!$('labBody').contains(e.target)) return;
     var el = e.target.closest('button');
     if (!el) return;
+    var ovr = el.getAttribute('data-ovr');
+    if (ovr) { ovRange = +ovr; drawChart(); return; }
     var tb = el.getAttribute('data-tab');
     if (tb) {
-      keepDrafts(); tab = tb; shown = null;
-      try { w.history.replaceState(null, '', w.location.pathname + '#' + tb); } catch (e2) {}
-      render();
+      goTab(tb);
       return;
     }
     var om = el.getAttribute('data-omode');
@@ -646,6 +845,7 @@
     else go();
   });
   $('labRefresh').addEventListener('click', function () { load(); });
+  initSearch();
   w.addEventListener('hashchange', function () {
     var h = fromHash();
     if (h.tab && data) { keepDrafts(); tab = h.tab; shown = null; render(); }
@@ -662,7 +862,7 @@
     key: 'lab',
     title: 'pageLab',
     init: function (me) { if (!me) gate('lock', 'gateT', 'gateLab', true); else load(); },
-    onLang: function () { if (data) render(); },
+    onLang: function () { searchText(); if (data) render(); },
     onAuth: function () { load(); }
   });
 })(window, document);
