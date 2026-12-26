@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<script src="/js/consent.js?v=1" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="index, follow"/>
+<title>Verträge hier kündigen — ShoeLab</title>
+<meta name="description" content="Kündige dein ShoeLab-Monatsabo oder einen anderen Vertrag online — ohne Anmeldung."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/legal.css?v=2"/>
+<link rel="stylesheet" href="/css/sl-polish.css?v=2"/>
+<style>
+  .kd-lang{display:flex;gap:.4rem;margin:-1.6rem 0 2rem;}
+  .kd-lang button{background:none;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:.25rem .8rem;font:inherit;font-size:.78rem;cursor:pointer;}
+  .kd-lang button[aria-pressed="true"]{color:#fff;border-color:#fff;}
+  .kd-form{display:grid;gap:1.1rem;margin-top:1.4rem;}
+  .kd-field label,.kd-legend{display:block;font-size:.82rem;font-weight:500;color:#eee;margin-bottom:.35rem;}
+  .kd-field small{display:block;color:var(--muted);font-size:.76rem;margin-top:.3rem;}
+  .kd-form input[type=text],.kd-form input[type=email],.kd-form input[type=date],.kd-form select,.kd-form textarea{
+    width:100%;background:var(--dark2);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;
+    font:inherit;font-size:.92rem;padding:.7rem .85rem;}
+  .kd-form textarea{min-height:110px;resize:vertical;}
+  .kd-form input:focus,.kd-form select:focus,.kd-form textarea:focus{outline:2px solid #ff5c5c;outline-offset:1px;}
+  .kd-choice{display:flex;gap:.55rem;align-items:flex-start;color:#c9c9c9;font-size:.9rem;margin:.3rem 0;cursor:pointer;}
+  .kd-choice input{margin-top:.35rem;accent-color:#CC1111;}
+  .kd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .kd-btn{background:#CC1111;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:600;font-size:1rem;
+    letter-spacing:.02em;padding:.95rem 1.4rem;cursor:pointer;justify-self:start;}
+  .kd-btn[disabled]{opacity:.6;cursor:wait;}
+  .kd-btn-ghost{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:.88rem;padding:.6rem 1rem;}
+  .kd-err{display:none;background:rgba(204,17,17,.12);border:1px solid rgba(204,17,17,.5);color:#ffb3b3;border-radius:10px;padding:.8rem 1rem;font-size:.88rem;}
+  .kd-err.on{display:block;}
+  .kd-done{display:none;}
+  .kd-done.on{display:block;}
+  .kd-done table{width:100%;border-collapse:collapse;font-size:.9rem;margin:.6rem 0 1rem;}
+  .kd-done td{padding:.5rem 0;border-bottom:1px solid var(--border);color:#c9c9c9;vertical-align:top;}
+  .kd-done td:first-child{color:var(--muted);width:42%;padding-right:1rem;}
+  @media print{.legal-nav,.legal-foot,.kd-lang,.kd-print{display:none!important;}body{background:#fff;color:#000;}.legal-wrap p,.kd-done td{color:#000!important;}}
+</style>
+</head>
+<body>
+<nav class="legal-nav">
+  <a href="/" class="brand">SHOE<span>LAB</span></a>
+  <a href="/" class="back" data-k="back">← Zurück zur Startseite</a>
+</nav>
+<main class="legal-wrap">
+  <h1 data-k="h1">Verträge hier <span>kündigen</span></h1>
+  <p class="updated" data-k="sub">Ohne Anmeldung · Eingangsbestätigung sofort per E-Mail</p>
+  <div class="kd-lang" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+
+  <section id="kdFormWrap">
+    <p data-k="intro">Hier kannst du dein ShoeLab-Monatsabo oder einen anderen Vertrag mit ShoeLab kündigen. Ein Monatsabo endet zum Ende des bereits bezahlten Monats; danach wird nichts mehr abgebucht.</p>
+    <form class="kd-form" id="kdForm" novalidate>
+      <div class="kd-err" id="kdErr" role="alert"></div>
+      <div class="kd-field">
+        <label for="kdName" data-k="name">Vor- und Nachname *</label>
+        <input type="text" id="kdName" autocomplete="name" maxlength="120" required/>
+      </div>
+      <div class="kd-field">
+        <label for="kdEmail" data-k="email">E-Mail-Adresse *</label>
+        <input type="email" id="kdEmail" autocomplete="email" maxlength="254" required/>
+        <small data-k="emailHint">Die Adresse, mit der du gebucht oder das Abo abgeschlossen hast. Dorthin schicken wir die Bestätigung.</small>
+      </div>
+      <div class="kd-field">
+        <label for="kdContract" data-k="contract">Welchen Vertrag möchtest du kündigen? *</label>
+        <select id="kdContract" required>
+          <option value="plan" data-k="c_plan">Monatsabo (Refresh, Revival oder Autopsy)</option>
+          <option value="booking" data-k="c_booking">Einen gebuchten Termin</option>
+          <option value="vault" data-k="c_vault">Mein ShoeLab-Konto / Vault</option>
+          <option value="other" data-k="c_other">Einen anderen Vertrag</option>
+        </select>
+      </div>
+      <div class="kd-field">
+        <label for="kdRef" data-k="ref">Angaben zum Vertrag (optional)</label>
+        <input type="text" id="kdRef" maxlength="160"/>
+        <small data-k="refHint">z. B. Buchungsreferenz (SL-00042), Tarif oder Datum des Termins.</small>
+      </div>
+      <fieldset class="kd-field" style="border:0;">
+        <span class="kd-legend" data-k="kind">Art der Kündigung *</span>
+        <label class="kd-choice"><input type="radio" name="kdKind" value="ordinary" checked/><span data-k="k_ord">Ordentliche Kündigung</span></label>
+        <label class="kd-choice"><input type="radio" name="kdKind" value="extraordinary"/><span data-k="k_extra">Außerordentliche Kündigung (aus wichtigem Grund)</span></label>
+      </fieldset>
+      <div class="kd-field" id="kdReasonWrap" style="display:none;">
+        <label for="kdReason" data-k="reason">Kündigungsgrund *</label>
+        <textarea id="kdReason" maxlength="1000"></textarea>
+      </div>
+      <fieldset class="kd-field" style="border:0;">
+        <span class="kd-legend" data-k="when">Kündigung zum *</span>
+        <label class="kd-choice"><input type="radio" name="kdWhen" value="next" checked/><span data-k="w_next">Nächstmöglicher Zeitpunkt</span></label>
+        <label class="kd-choice"><input type="radio" name="kdWhen" value="date"/><span data-k="w_date">Zu einem bestimmten Datum</span></label>
+        <input type="date" id="kdDate" style="display:none;margin-top:.4rem;max-width:220px;"/>
+      </fieldset>
+      <div class="kd-hp" aria-hidden="true"><label>Firma <input type="text" id="kdCompany" tabindex="-1" autocomplete="off"/></label></div>
+      <button type="submit" class="kd-btn" id="kdSubmit" data-k="submit">Jetzt kündigen</button>
+      <p style="font-size:.8rem;color:var(--muted);margin:0;" data-k="privacy">Wir verwenden deine Angaben nur, um die Kündigung zu bearbeiten und zu belegen. Mehr dazu in der <a href="/datenschutz.html#kuendigung">Datenschutzerklärung</a>.</p>
+    </form>
+  </section>
+
+  <section class="kd-done" id="kdDone" aria-live="polite">
+    <div class="box">
+      <h2 style="border:0;margin-top:0;padding-top:0;" data-k="doneH">Deine Kündigung ist eingegangen</h2>
+      <p id="kdDoneText"></p>
+      <table id="kdDoneTable"></table>
+      <p id="kdDoneNext"></p>
+      <button type="button" class="kd-btn kd-btn-ghost kd-print" onclick="window.print()" data-k="print">Bestätigung drucken oder als PDF speichern</button>
+    </div>
+  </section>
+</main>
+<footer class="legal-foot">© 2025–2026 ShoeLab · Bremen — <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a> · <a href="/widerruf.html">Widerruf</a> · <a href="#cookie-settings" data-consent-open>Cookie settings</a></footer>
+
+<script>
+(function(){
+  var T = {
+    de: {
+      back:'← Zurück zur Startseite', h1:'Verträge hier <span>kündigen</span>', sub:'Ohne Anmeldung · Eingangsbestätigung sofort per E-Mail',
+      intro:'Hier kannst du dein ShoeLab-Monatsabo oder einen anderen Vertrag mit ShoeLab kündigen. Ein Monatsabo endet zum Ende des bereits bezahlten Monats; danach wird nichts mehr abgebucht.',
+      name:'Vor- und Nachname *', email:'E-Mail-Adresse *', emailHint:'Die Adresse, mit der du gebucht oder das Abo abgeschlossen hast. Dorthin schicken wir die Bestätigung.',
+      contract:'Welchen Vertrag möchtest du kündigen? *', c_plan:'Monatsabo (Refresh, Revival oder Autopsy)', c_booking:'Einen gebuchten Termin', c_vault:'Mein ShoeLab-Konto / Vault', c_other:'Einen anderen Vertrag',
+      ref:'Angaben zum Vertrag (optional)', refHint:'z. B. Buchungsreferenz (SL-00042), Tarif oder Datum des Termins.',
+      kind:'Art der Kündigung *', k_ord:'Ordentliche Kündigung', k_extra:'Außerordentliche Kündigung (aus wichtigem Grund)', reason:'Kündigungsgrund *',
+      when:'Kündigung zum *', w_next:'Nächstmöglicher Zeitpunkt', w_date:'Zu einem bestimmten Datum',
+      submit:'Jetzt kündigen', sending:'Wird gesendet…',
+      privacy:'Wir verwenden deine Angaben nur, um die Kündigung zu bearbeiten und zu belegen. Mehr dazu in der <a href="/datenschutz.html#kuendigung">Datenschutzerklärung</a>.',
+      errFields:'Bitte gib deinen Namen und eine gültige E-Mail-Adresse an.', errReason:'Bitte gib für eine außerordentliche Kündigung den Grund an.', errDate:'Bitte wähle ein Datum.',
+      errNet:'Das hat nicht geklappt. Bitte versuch es noch einmal oder schreib an Shoelab.de@gmail.com.',
+      doneH:'Deine Kündigung ist eingegangen', doneText:'Wir haben deine Kündigung am {at} erhalten. Eine Bestätigung ist an {email} unterwegs.',
+      rRef:'Referenz', rName:'Name', rEmail:'E-Mail', rContract:'Vertrag', rDetail:'Angaben zum Vertrag', rKind:'Art der Kündigung', rReason:'Kündigungsgrund', rWhen:'Kündigung zum', rAt:'Eingegangen am', rEnds:'Vertrag endet am',
+      nextAuto:'Dein Monatsabo ist gekündigt. Es bleibt bis zum genannten Enddatum aktiv, danach wird nichts mehr abgebucht.',
+      nextManual:'Wir bearbeiten deine Kündigung und bestätigen dir das genaue Vertragsende innerhalb von zwei Werktagen per E-Mail.',
+      print:'Bestätigung drucken oder als PDF speichern', title:'Verträge hier kündigen — ShoeLab'
+    },
+    en: {
+      back:'← Back to the home page', h1:'Cancel <span>contracts here</span>', sub:'No sign-in needed · confirmation by email straight away',
+      intro:'Cancel your ShoeLab monthly plan or any other contract with ShoeLab here. A monthly plan ends at the end of the month you already paid for; after that nothing more is charged.',
+      name:'First and last name *', email:'Email address *', emailHint:'The address you booked or subscribed with. We send the confirmation there.',
+      contract:'Which contract do you want to cancel? *', c_plan:'Monthly plan (Refresh, Revival or Autopsy)', c_booking:'A booked appointment', c_vault:'My ShoeLab account / Vault', c_other:'Another contract',
+      ref:'Contract details (optional)', refHint:'e.g. booking reference (SL-00042), plan or appointment date.',
+      kind:'Type of cancellation *', k_ord:'Ordinary cancellation', k_extra:'Extraordinary cancellation (for good cause)', reason:'Reason for cancelling *',
+      when:'Cancel as of *', w_next:'The next possible date', w_date:'A specific date',
+      submit:'Cancel now', sending:'Sending…',
+      privacy:'We only use your details to handle and record the cancellation. More in our <a href="/datenschutz.html#kuendigung">privacy policy</a>.',
+      errFields:'Please enter your name and a valid email address.', errReason:'Please give the reason for an extraordinary cancellation.', errDate:'Please choose a date.',
+      errNet:'That did not work. Please try again or email Shoelab.de@gmail.com.',
+      doneH:'Your cancellation has been received', doneText:'We received your cancellation on {at}. A confirmation is on its way to {email}.',
+      rRef:'Reference', rName:'Name', rEmail:'Email', rContract:'Contract', rDetail:'Contract details', rKind:'Type', rReason:'Reason', rWhen:'Cancel as of', rAt:'Received', rEnds:'Ends on',
+      nextAuto:'Your monthly plan is cancelled. It stays active until the end date shown, and you will not be charged after that.',
+      nextManual:'We will process your cancellation and confirm the exact end date by email within two working days.',
+      print:'Print or save this confirmation as a PDF', title:'Cancel contracts here — ShoeLab'
+    }
+  };
+  var lang = 'de';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'de') lang = q;
+    else if (localStorage.getItem('shoelab_lang') && localStorage.getItem('shoelab_lang') !== 'de') lang = 'en';
+  } catch (e) {}
+  var $ = function(id){ return document.getElementById(id); };
+  function t(k){ return (T[lang] && T[lang][k]) || T.de[k] || k; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function apply(){
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelectorAll('[data-k]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-k')); });
+    document.querySelectorAll('.kd-lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('.kd-lang button').forEach(function(b){
+    b.addEventListener('click', function(){ lang = b.getAttribute('data-lang'); apply(); });
+  });
+  document.querySelectorAll('input[name=kdKind]').forEach(function(r){
+    r.addEventListener('change', function(){ $('kdReasonWrap').style.display = r.value === 'extraordinary' && r.checked ? '' : 'none'; });
+  });
+  document.querySelectorAll('input[name=kdWhen]').forEach(function(r){
+    r.addEventListener('change', function(){ $('kdDate').style.display = r.value === 'date' && r.checked ? '' : 'none'; });
+  });
+  try { $('kdDate').min = new Date().toISOString().slice(0, 10); } catch (e) {}
+
+  function fail(msg){ $('kdErr').textContent = msg; $('kdErr').classList.add('on'); $('kdErr').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function val(name){ var r = document.querySelector('input[name=' + name + ']:checked'); return r ? r.value : ''; }
+
+  $('kdForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    $('kdErr').classList.remove('on');
+    var name = $('kdName').value.trim(), email = $('kdEmail').value.trim();
+    var kind = val('kdKind'), when = val('kdWhen'), reason = $('kdReason').value.trim(), date = $('kdDate').value;
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(t('errFields'));
+    if (kind === 'extraordinary' && !reason) return fail(t('errReason'));
+    if (when === 'date' && !date) return fail(t('errDate'));
+    var contractSel = $('kdContract');
+    var body = {
+      name: name, email: email, contract: contractSel.value, contractRef: $('kdRef').value.trim(),
+      kind: kind, effective: when === 'date' ? date : 'next', reason: kind === 'extraordinary' ? reason : '',
+      lang: lang, company: $('kdCompany').value
+    };
+    var btn = $('kdSubmit');
+    btn.disabled = true; btn.textContent = t('sending');
+    fetch('/api/cancel-contract', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        btn.disabled = false; btn.innerHTML = t('submit');
+        if (!res.ok || !res.j.ok) return fail(res.j.error || t('errNet'));
+        var j = res.j;
+        var fmt = function(iso){ try { return new Date(iso).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-IE', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return iso; } };
+        var rows = [
+          [t('rRef'), j.ref], [t('rName'), name], [t('rEmail'), email],
+          [t('rContract'), contractSel.options[contractSel.selectedIndex].text], [t('rDetail'), body.contractRef || '—'],
+          [t('rKind'), kind === 'extraordinary' ? t('k_extra') : t('k_ord')]
+        ];
+        if (body.reason) rows.push([t('rReason'), body.reason]);
+        rows.push([t('rWhen'), body.effective === 'next' ? t('w_next') : fmt(body.effective)]);
+        rows.push([t('rAt'), j.at]);
+        if (j.ends) rows.push([t('rEnds'), fmt(j.ends)]);
+        $('kdDoneTable').innerHTML = rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+        $('kdDoneText').textContent = t('doneText').replace('{at}', j.at).replace('{email}', email);
+        $('kdDoneNext').textContent = j.auto ? t('nextAuto') : t('nextManual');
+        $('kdFormWrap').style.display = 'none';
+        $('kdDone').classList.add('on');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(function(){ btn.disabled = false; btn.innerHTML = t('submit'); fail(t('errNet')); });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

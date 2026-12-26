@@ -19,6 +19,14 @@
 <link rel="stylesheet" href="/css/flow.css?v=3"/>
 <style>.co-feedback{display:flex;gap:0.6rem;align-items:flex-start;margin:1rem 0 0.2rem;font-size:0.8rem;color:#bbb;line-height:1.5;cursor:pointer;}
 .co-feedback input{width:17px;height:17px;margin-top:0.1rem;accent-color:#CC1111;flex-shrink:0;}
+.co-consent{display:flex;gap:0.6rem;align-items:flex-start;margin:1.1rem 0 0;font-size:0.76rem;color:#ccc;line-height:1.5;cursor:pointer;text-align:left;}
+.co-consent input{width:17px;height:17px;margin-top:0.1rem;accent-color:#CC1111;flex-shrink:0;}
+.co-consent.err{color:#ffb3b3;}
+.co-consent.err input{outline:2px solid #ff5c5c;outline-offset:2px;}
+.co-consent-err{display:none;font-size:0.74rem;color:#ff8a8a;margin:0.35rem 0 0;}
+.co-consent-err.on{display:block;}
+.co-terms{font-size:0.72rem;color:#888;margin:0.7rem 0 0;line-height:1.5;}
+.co-terms a{color:#bbb;}
 </style>
 <link rel="stylesheet" href="/css/sl-polish.css?v=2"/>
 </head>
@@ -108,11 +116,14 @@
       <div class="sum-div"></div>
       <div class="sum-total"><span data-t="sTotal">Total</span><b id="sumTotal">—</b></div>
       <small id="sumPeriod" style="color:#888;font-size:0.72rem;display:block;margin-top:0.3rem;"></small>
-      <button class="btn" id="payBtn" style="margin-top:1.2rem;" data-t="payBtn">Pay securely</button>
+      <label class="co-consent" id="coConsentRow"><input type="checkbox" id="coConsent"/><span data-t="earlyStart">I ask ShoeLab to start the service before the 14-day withdrawal period ends. I know that my right of withdrawal ends once the service has been fully performed.</span></label>
+      <p class="co-consent-err" id="coConsentErr" role="alert" data-t="earlyStartErr">Please tick the box above so we can start on your booked date.</p>
+      <p class="co-terms"><span data-t="termsLbl">Terms &amp; policies:</span> <a href="/agb.html" target="_blank" rel="noopener">AGB</a> · <a href="/widerruf.html" target="_blank" rel="noopener">Widerrufsbelehrung</a> · <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>
+      <button class="btn" id="payBtn" style="margin-top:1.2rem;" data-t="payBtn">Book &amp; pay now</button>
       <div class="pay-secure">🔒 <span data-t="secure">Secure checkout · SSL encrypted</span></div>
 
       <div class="co-or"><span data-t="orLabel">or</span></div>
-      <button class="btn btn-ghost" id="studioBtn" data-t="payStudio">Reserve — pay at the studio</button>
+      <button class="btn btn-ghost" id="studioBtn" data-t="payStudio">Book now — pay at the studio</button>
       <p class="fl-card-note" style="margin:.6rem 0 0;text-align:center;" data-t="payStudioNote">We'll hold your slot. Pay when you drop your shoes off.</p>
     </aside>
   </div>
@@ -122,14 +133,14 @@
   <div>© 2025–2026 ShoeLab · Bremen</div>
   <div class="fl-foot-links">
     <a href="/">Home</a><a href="/impressum.html">Impressum</a>
-    <a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB</a><a href="/widerruf.html">Widerruf</a><a href="#cookie-settings" data-consent-open>Cookie settings</a>
+    <a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB</a><a href="/widerruf.html">Widerruf</a><a href="/kuendigen.html">Verträge hier kündigen</a><a href="#cookie-settings" data-consent-open>Cookie settings</a>
   </div>
 </footer>
 
 <script src="https://js.stripe.com/v3/"></script>
 <script src="/js/sl-geo.js?v=2"></script>
 <script src="/js/sl-stripe.js?v=1"></script>
-<script src="/js/flow.js?v=5"></script>
+<script src="/js/flow.js?v=6"></script>
 <script>
 (function(){
   var F = window.SLFlow, S = window.SLStripe;
@@ -183,6 +194,19 @@
 
   var isSub = function(){ return order.plan === 'subscription'; };
 
+  // § 356 Abs. 4 BGB: the customer asks us to start within the withdrawal
+  // period. Required for both buttons; the server checks it again.
+  function consentOk(){
+    var ok = !!el('coConsent').checked;
+    el('coConsentRow').classList.toggle('err', !ok);
+    el('coConsentErr').classList.toggle('on', !ok);
+    if (!ok) el('coConsentRow').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return ok;
+  }
+  el('coConsent').addEventListener('change', function(){
+    if (el('coConsent').checked) { el('coConsentRow').classList.remove('err'); el('coConsentErr').classList.remove('on'); }
+  });
+
   // Record the booking BEFORE anything else. Whether they pay now or at the
   // counter, the studio gets the appointment by email either way — a booking
   // is never lost because someone closed the card form.
@@ -200,7 +224,8 @@
         date: order.date, time: order.time, notes: order.notes,
         lang: F.lang(), payMode: payMode,
         // optional: one feedback email after the appointment, only if ticked
-        feedbackOk: !!(el('coFeedback') && el('coFeedback').checked)
+        feedbackOk: !!(el('coFeedback') && el('coFeedback').checked),
+        earlyStart: !!el('coConsent').checked
       })
     })
     .then(function(r){ return r.json().catch(function(){ return {}; }); })
@@ -220,6 +245,7 @@
   // ── pay now, via Stripe ────────────────────────────────────────────────
   el('payBtn').addEventListener('click', function(){
     if (busy) return;
+    if (!consentOk()) return;
     busy = true;
     el('payBtn').disabled = true;
     el('studioBtn').disabled = true;
@@ -233,6 +259,7 @@
     }
 
     saveBooking('online').then(function(res){
+      if (res && res.code === 'consent_required') throw { consent: true };
       var ref = res && res.id ? ('booking_' + res.id) : ('booking_' + order.email);
       var stripe = Stripe(S.KEY);
       return stripe.redirectToCheckout({
@@ -248,7 +275,8 @@
     .then(function(r){
       if (r && r.error) fail(r.error.message || 'Payment could not be started.');
     })
-    .catch(function(){
+    .catch(function(e){
+      if (e && e.consent) { fail(F.t('earlyStartErr')); return; }
       fail('Payment could not be started. Your booking was saved — we will be in touch.');
     });
   });
@@ -256,6 +284,7 @@
   // ── reserve now, pay on drop-off ───────────────────────────────────────
   el('studioBtn').addEventListener('click', function(){
     if (busy) return;
+    if (!consentOk()) return;
     busy = true;
     el('studioBtn').disabled = true;
     el('payBtn').disabled = true;
@@ -266,7 +295,7 @@
       if (res && res.ok) {
         location.href = doneUrl('&mode=studio');
       } else {
-        fail((res && res.error) || 'We could not save that booking. Please try again, or send us a DM on Instagram (@shoelab.brmn).');
+        fail((res && res.code === 'consent_required') ? F.t('earlyStartErr') : (res && res.error) || 'We could not save that booking. Please try again, or send us a DM on Instagram (@shoelab.brmn).');
       }
     }).catch(function(){
       fail('We could not save that booking. Please try again, or send us a DM on Instagram (@shoelab.brmn).');

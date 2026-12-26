@@ -2,6 +2,29 @@
 // Same keys, same {placeholders}, same %blocks; [TAGS] in subjects stay English.
 export default {
   _: {
+    // booking consent (§ 356 Abs. 4 BGB) and the "Verträge hier kündigen" form (§ 312k BGB)
+    earlyStart: "Du hast verlangt, dass wir vor Ablauf der 14-tägigen Widerrufsfrist mit der Leistung beginnen, und bestätigt, dass dir bekannt ist: Dein Widerrufsrecht erlischt, sobald die Leistung vollständig erbracht ist. Widerrufst du vorher, zahlst du einen angemessenen Betrag für die bereits erbrachte Leistung.",
+    termsLine: "Unsere AGB: https://shoelabonline.de/agb.html — Widerrufsbelehrung: https://shoelabonline.de/widerruf.html",
+    cxRef: "Referenz",
+    cxContract: "Vertrag",
+    cxDetail: "Angaben zum Vertrag",
+    cxKind: "Art der Kündigung",
+    cxWhen: "Kündigung zum",
+    cxReason: "Kündigungsgrund",
+    cxReceived: "Eingegangen am",
+    cxEnds: "Vertrag endet am",
+    cx_plan: "Monatsabo",
+    cx_booking: "Gebuchter Termin",
+    cx_vault: "ShoeLab-Konto / Vault",
+    cx_other: "Anderer Vertrag",
+    cxOrdinary: "Ordentliche Kündigung",
+    cxExtra: "Außerordentliche Kündigung (aus wichtigem Grund)",
+    cxNext: "Nächstmöglicher Zeitpunkt",
+    cxAuto: "Dein Monatsabo ist gekündigt. Es bleibt bis zum oben genannten Enddatum aktiv, danach wird nichts mehr abgebucht.",
+    cxManual: "Wir bearbeiten deine Kündigung und bestätigen dir das genaue Vertragsende innerhalb von zwei Werktagen per E-Mail.",
+    cxStudioAuto: "Stripe: Das Monatsabo endet automatisch zum oben genannten Datum. Sonst ist nichts zu tun.",
+    cxStudioTodo: "Bitte von Hand bearbeiten (Stripe-Dashboard oder Buchungsliste) und dem Kunden innerhalb von zwei Werktagen das genaue Vertragsende per E-Mail bestätigen.",
+    cxStripe: "Stripe",
     // ShoeLab news (_shared/news.js): the line in the confirmation email, and every news email's footer
     verifyNews: "Du hast dich außerdem für die ShoeLab-News angemeldet. Mit der Bestätigung deiner E-Mail-Adresse wird sie aktiv: Wir schreiben dir, wenn es wirklich Neues gibt — zum Beispiel, wann wir wieder öffnen. Abmelden kannst du dich jederzeit.",
     newsWhy: "Du erhältst diese E-Mail, weil du die ShoeLab-News abonniert hast.", newsUnsub: "Abmelden",
@@ -103,13 +126,13 @@ export default {
   bookingReserved: {
     s: 'Deine ShoeLab-Buchung ist reserviert — {ref}',
     b: ['Hallo {name},', 'dein Termin bei ShoeLab ist reserviert.', '%rows', '%dropoff',
-      'Möchtest du etwas ändern? Antworte einfach auf diese E-Mail oder schreib uns auf Instagram: https://ig.me/m/shoelab.brmn.', '{signoff}'],
+      'Möchtest du etwas ändern? Antworte einfach auf diese E-Mail oder schreib uns auf Instagram: https://ig.me/m/shoelab.brmn.', '{consent}', '{termsLine}', '{signoff}'],
   },
   bookingRequested: {
     s: 'Deine Buchungsanfrage bei ShoeLab — {ref}',
     b: ['Hallo {name},', 'danke für deine Buchung bei ShoeLab. Deine Anfrage ist bei uns eingegangen:', '%rows',
       'Sobald deine Zahlung eingegangen ist, bekommst du eine separate Bestätigung. Falls du die Zahlungsseite vor dem Abschluss geschlossen hast, antworte einfach auf diese E-Mail — wir halten dir den Termin trotzdem frei.',
-      '{signoff}'],
+      '{consent}', '{termsLine}', '{signoff}'],
   },
   bookingPaid: {
     s: 'Zahlung bestätigt — dein ShoeLab-Termin {ref}',
@@ -542,4 +565,7 @@ export default {
   // the studio's own words ({subject}, {message}) inside the recipient's language
   news: { s: '{subject}', b: ["Hallo {name},", '{message}', '{signoff}'], c: "Mehr erfahren" },
   newsWelcome: { s: "Du hast die ShoeLab-News abonniert", b: ["Hallo {name},", "Danke! Ab jetzt erfährst du es als Erstes, wenn es wirklich Neues gibt: wann wir wieder öffnen, neue Behandlungen und was es Neues im Vault gibt. Kein Spam, nur was eine E-Mail wert ist.", "Abmelden kannst du dich jederzeit — mit dem Link am Ende jeder News-E-Mail oder in deinem Konto.", '{signoff}'], c: "Mein Konto öffnen" },
+  /* ── "Verträge hier kündigen" (§ 312k BGB) ─────────────────────────── */
+  cancelReceived: { s: "Deine Kündigung ist eingegangen — {ref}", b: ["Hallo {name},","hiermit bestätigen wir, dass deine Kündigung am {at} bei uns eingegangen ist. Das hast du uns geschickt:","%rows","{outcome}","Das warst nicht du, oder du hast es dir anders überlegt? Antworte einfach auf diese E-Mail.","{signoff}"] },
+  sCancel: { s: "[KÜNDIGUNG] {customer} — {ref}", b: ["Über das Formular „Verträge hier kündigen“ ist am {at} eine Kündigung eingegangen:","%rows","{studioNote}"] },
 };

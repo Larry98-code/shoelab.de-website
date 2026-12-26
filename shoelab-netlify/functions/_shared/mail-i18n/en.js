@@ -9,6 +9,30 @@
 // Subject tags in [BRACKETS] stay English in every language (inbox filters).
 export default {
   _: {
+    // booking consent (§ 356 Abs. 4 BGB) and the "Verträge hier kündigen" form (§ 312k BGB)
+    consent: '', // filled per booking; empty for emails sent before the field existed
+    earlyStart: "You asked us to start the service before the 14-day withdrawal period ends, and you confirmed that you know you lose your right of withdrawal once the service has been fully performed. If you withdraw before that, you pay a fair share for the work already done.",
+    termsLine: "Our terms and conditions: https://shoelabonline.de/agb.html — withdrawal policy: https://shoelabonline.de/widerruf.html",
+    cxRef: "Reference",
+    cxContract: "Contract",
+    cxDetail: "Contract details",
+    cxKind: "Type",
+    cxWhen: "Cancel as of",
+    cxReason: "Reason",
+    cxReceived: "Received",
+    cxEnds: "Ends on",
+    cx_plan: "Monthly plan (subscription)",
+    cx_booking: "Booked appointment",
+    cx_vault: "ShoeLab account / Vault",
+    cx_other: "Other contract",
+    cxOrdinary: "Ordinary cancellation",
+    cxExtra: "Extraordinary cancellation (for good cause)",
+    cxNext: "Next possible date",
+    cxAuto: "Your monthly plan is cancelled. It stays active until the end date above, and you will not be charged after that.",
+    cxManual: "We will process your cancellation and confirm the exact end date by email within two working days.",
+    cxStudioAuto: "Stripe: the monthly plan was set to end automatically on the date above. Nothing else to do.",
+    cxStudioTodo: "Please handle this by hand (Stripe dashboard or booking list) and email the customer the exact end date within two working days.",
+    cxStripe: "Stripe",
     // ShoeLab news (_shared/news.js): the line in the confirmation email, and every news email's footer
     verifyNews: "You also asked for ShoeLab news. Confirming your email switches it on: we write when there is real news — like the date we reopen — and you can unsubscribe at any time.",
     newsWhy: "You receive this email because you subscribed to ShoeLab news.", newsUnsub: "Unsubscribe",
@@ -106,13 +130,13 @@ export default {
   bookingReserved: {
     s: 'Your ShoeLab booking is reserved — {ref}',
     b: ['Hi {name},', 'Your slot at ShoeLab is reserved.', '%rows', '%dropoff',
-      'Need to change anything? Just reply to this email or message us on Instagram: https://ig.me/m/shoelab.brmn.', '{signoff}'],
+      'Need to change anything? Just reply to this email or message us on Instagram: https://ig.me/m/shoelab.brmn.', '{consent}', '{termsLine}', '{signoff}'],
   },
   bookingRequested: {
     s: 'Your ShoeLab booking request — {ref}',
     b: ['Hi {name},', 'Thanks for booking with ShoeLab. We have your request:', '%rows',
       'You will get a separate confirmation once your payment clears. If you closed the payment page before finishing, reply to this email and we will hold the slot for you anyway.',
-      '{signoff}'],
+      '{consent}', '{termsLine}', '{signoff}'],
   },
   bookingPaid: {
     s: 'Payment confirmed — your ShoeLab appointment {ref}',
@@ -545,4 +569,7 @@ export default {
   // the studio's own words ({subject}, {message}) inside the recipient's language
   news: { s: '{subject}', b: ["Hi {name},", '{message}', '{signoff}'], c: "Learn more" },
   newsWelcome: { s: "You're subscribed to ShoeLab news", b: ["Hi {name},", "Thank you — from now on you hear from us first when there is real news: the date we reopen, new treatments and what's new in the Vault. No spam, only what is worth an email.", "You can unsubscribe at any time, with the link at the bottom of every news email or in your account.", '{signoff}'], c: "Open my account" },
+  /* ── "Verträge hier kündigen" (§ 312k BGB) ─────────────────────────── */
+  cancelReceived: { s: "Your cancellation has been received — {ref}", b: ["Hi {name},","This confirms that we received your cancellation on {at}. Here is what you sent us:","%rows","{outcome}","Didn't send this, or changed your mind? Just reply to this email.","{signoff}"] },
+  sCancel: { s: "[CANCELLATION] {customer} — {ref}", b: ["A contract cancellation came in through the \"Verträge hier kündigen\" form on {at}:","%rows","{studioNote}"] },
 };

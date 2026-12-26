@@ -40,6 +40,15 @@ export async function onRequestPost(context) {
   // advertising under German law, so only with this consent)
   const feedbackOk = body.feedbackOk === true ? 1 : 0;
   const status = payMode === 'studio' ? 'unpaid' : 'pending';
+  // § 356 Abs. 4 BGB: the customer asks us to start within the 14-day
+  // withdrawal period and confirms they know the right ends once the work is
+  // fully done. Without it we could not start on the booked date, so it is
+  // required; the confirmation email repeats it (durable medium, § 312f BGB).
+  const earlyStart = body.earlyStart === true;
+  if (!earlyStart) {
+    return json({ error: 'Please confirm that we may start before the withdrawal period ends.', code: 'consent_required' }, 400);
+  }
+  const consentAt = new Date().toISOString();
 
   if (!first || !validEmail(email)) {
     return json({ error: 'Name and a valid email are required' }, 400);
@@ -54,11 +63,11 @@ export async function onRequestPost(context) {
     const user = await currentUser(request, env);
     const res = await env.DB.prepare(
       `INSERT INTO bookings
-       (user_id, first_name, last_name, email, phone, type, service, plan, amount, date, time_slot, notes, status, lang, feedback_ok)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       (user_id, first_name, last_name, email, phone, type, service, plan, amount, date, time_slot, notes, status, lang, feedback_ok, early_start_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
       user ? user.id : null, first, last, email, phone, type, service, plan,
-      amount, date, time, notes, status, lang, feedbackOk
+      amount, date, time, notes, status, lang, feedbackOk, consentAt
     ).run();
     bookingId = res.meta.last_row_id;
   }
@@ -80,7 +89,7 @@ export async function onRequestPost(context) {
   await sendMail(env, {
     to: email, lang, key: payMode === 'studio' ? 'bookingReserved' : 'bookingRequested',
     params: Object.assign({}, base, {
-      name: first, dropoff: String(env.DROPOFF_ADDRESS || '').trim(),
+      name: first, dropoff: String(env.DROPOFF_ADDRESS || '').trim(), consent: { k: 'earlyStart' },
       rows: [['ref', ref], ['when', { k: 'whenAt' }], ['service', service || plan || '—'], [payMode === 'studio' ? 'toPay' : 'amount', money]],
     }),
   });

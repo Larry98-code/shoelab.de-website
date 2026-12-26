@@ -740,10 +740,11 @@
             '<a href="/legit.html">' + esc(t('navLegit')) + '</a>' +
             '<a href="/verified.html">' + esc(t('footVerify')) + '</a>' +
             '<a href="/reviews.html">' + esc(t('footReviews')) + '</a>' +
-            '<a href="/">ShoeLab.de</a>' +
+            '<a href="/">ShoeLab</a>' +
             '<a href="/vault-terms.html">' + esc(t('footTerms')) + '</a>' +
             '<a href="/datenschutz.html">' + esc(t('footPrivacy')) + '</a>' +
             '<a href="/impressum.html">' + esc(t('footImprint')) + '</a>' +
+            '<a href="/kuendigen.html">Verträge hier kündigen</a>' +
             (w.SLConsent ? '<a href="#cookie-settings" data-consent-open>' + esc(w.SLConsent.label()) + '</a>' : '') +
           '</nav>' +
         '</div>' +

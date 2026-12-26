@@ -490,9 +490,9 @@ Vault takes real money:
 
 1. **The terms and the privacy policy.** Both are written to match how the
    Vault works today, but they are not lawyer-reviewed.
-2. **Owner's name and full address.** `impressum.html`, `datenschutz.html` and
-   `vault-terms.html` still say `[Vor- und Nachname des Inhabers]`. German law
-   requires a full postal address in the imprint. If you do not want your home
+2. **Full address.** The owner's name (Eliezer Wesley) is now on every legal
+   page, but the street still has no house number. German law requires a full
+   postal address in the imprint. If you do not want your home
    address public, a business address service (c/o address) is the usual
    solution.
 3. **Holding money.** With `VAULT_STRIPE_CONNECT=on`, Stripe holds and moves

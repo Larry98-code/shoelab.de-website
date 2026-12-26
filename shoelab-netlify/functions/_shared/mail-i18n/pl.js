@@ -2,6 +2,26 @@
 // Same keys, % blocks and {placeholders} as en.js; subject tags in [BRACKETS] stay English.
 export default {
   _: {
+    // booking consent (§ 356 Abs. 4 BGB) and the "Verträge hier kündigen" form (§ 312k BGB)
+    earlyStart: "Poprosiłeś(-aś) nas o rozpoczęcie usługi przed upływem 14-dniowego terminu na odstąpienie od umowy i potwierdziłeś(-aś), że wiesz, iż prawo odstąpienia wygasa po pełnym wykonaniu usługi. Jeśli odstąpisz wcześniej, zapłacisz odpowiednią kwotę za już wykonaną pracę.",
+    termsLine: "Nasz regulamin (AGB): https://shoelabonline.de/agb.html — pouczenie o odstąpieniu: https://shoelabonline.de/widerruf.html",
+    cxRef: "Numer referencyjny",
+    cxContract: "Umowa",
+    cxDetail: "Dane umowy",
+    cxKind: "Rodzaj wypowiedzenia",
+    cxWhen: "Wypowiedzenie na dzień",
+    cxReason: "Powód",
+    cxReceived: "Otrzymano",
+    cxEnds: "Umowa kończy się",
+    cx_plan: "Plan miesięczny (abonament)",
+    cx_booking: "Zarezerwowany termin",
+    cx_vault: "Konto ShoeLab / Vault",
+    cx_other: "Inna umowa",
+    cxOrdinary: "Zwykłe wypowiedzenie",
+    cxExtra: "Wypowiedzenie nadzwyczajne (z ważnego powodu)",
+    cxNext: "Najbliższy możliwy termin",
+    cxAuto: "Twój plan miesięczny został wypowiedziany. Pozostaje aktywny do podanej wyżej daty, potem nie pobierzemy już żadnych opłat.",
+    cxManual: "Zajmiemy się Twoim wypowiedzeniem i w ciągu dwóch dni roboczych potwierdzimy e-mailem dokładną datę zakończenia umowy.",
     // ShoeLab news (_shared/news.js): the line in the confirmation email, and every news email's footer
     verifyNews: "Prosisz też o newsy ShoeLab. Potwierdzenie adresu e-mail je włącza: napiszemy, gdy pojawią się prawdziwe nowości — na przykład data ponownego otwarcia. Zrezygnować możesz w każdej chwili.",
     newsWhy: "Ta wiadomość trafia do Ciebie, bo ten adres jest zapisany na newsy ShoeLab.", newsUnsub: "Wypisz się",
@@ -103,13 +123,13 @@ export default {
   bookingReserved: {
     s: 'Zarezerwowano Twój termin w ShoeLab — {ref}',
     b: ['Cześć, {name}!', 'Twój termin w ShoeLab jest zarezerwowany.', '%rows', '%dropoff',
-      'Chcesz coś zmienić? Po prostu odpowiedz na tę wiadomość albo napisz do nas na Instagramie: https://ig.me/m/shoelab.brmn.', '{signoff}'],
+      'Chcesz coś zmienić? Po prostu odpowiedz na tę wiadomość albo napisz do nas na Instagramie: https://ig.me/m/shoelab.brmn.', '{consent}', '{termsLine}', '{signoff}'],
   },
   bookingRequested: {
     s: 'Twoja prośba o rezerwację w ShoeLab — {ref}',
     b: ['Cześć, {name}!', 'Dziękujemy za rezerwację w ShoeLab. Otrzymaliśmy Twoją prośbę:', '%rows',
       'Gdy płatność zostanie zaksięgowana, dostaniesz osobne potwierdzenie. Jeśli strona płatności zamknęła się, zanim udało Ci się zapłacić, odpowiedz na tę wiadomość — i tak zatrzymamy dla Ciebie ten termin.',
-      '{signoff}'],
+      '{consent}', '{termsLine}', '{signoff}'],
   },
   bookingPaid: {
     s: 'Płatność potwierdzona — Twoja wizyta w ShoeLab {ref}',
@@ -542,4 +562,6 @@ export default {
   // the studio's own words ({subject}, {message}) inside the recipient's language
   news: { s: '{subject}', b: ["Cześć, {name}!", '{message}', '{signoff}'], c: "Dowiedz się więcej" },
   newsWelcome: { s: "Newsy ShoeLab są włączone", b: ["Cześć, {name}!", "Dziękujemy! Od teraz dowiesz się jako pierwszy/pierwsza, gdy pojawią się prawdziwe nowości: data ponownego otwarcia, nowe zabiegi i nowości w Vault. Bez spamu, tylko to, co warte wiadomości.", "Zrezygnować możesz w każdej chwili — linkiem na dole każdej wiadomości z newsami albo na swoim koncie.", '{signoff}'], c: "Otwórz moje konto" },
+  /* ── "Verträge hier kündigen" (§ 312k BGB) ─────────────────────────── */
+  cancelReceived: { s: "Otrzymaliśmy Twoje wypowiedzenie — {ref}", b: ["Cześć, {name}!","Potwierdzamy, że Twoje wypowiedzenie dotarło do nas {at}. Oto, co nam wysłałeś(-aś):","%rows","{outcome}","To nie Ty albo zmieniłeś(-aś) zdanie? Po prostu odpowiedz na tego e-maila.","{signoff}"] },
 };

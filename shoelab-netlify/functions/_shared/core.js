@@ -58,6 +58,8 @@ const COLUMNS = [
   ['bookings', 'lang', 'TEXT'],
   // the customer agreed to be asked for feedback after the appointment; when we did
   ['bookings', 'feedback_ok', 'INTEGER'], ['bookings', 'review_invited', 'TEXT'],
+  // when the customer asked us to start within the withdrawal period (§ 356 Abs. 4 BGB)
+  ['bookings', 'early_start_at', 'TEXT'],
   // a member's standing, set in the lab console (see _shared/admin.js):
   // suspended or banned, limits on selling or buying, listings hidden, and
   // "sign out everywhere" (sessions signed before this time no longer count)
@@ -95,6 +97,13 @@ const TABLES = [
     sent INTEGER NOT NULL DEFAULT 0, failed INTEGER NOT NULL DEFAULT 0, pushed INTEGER NOT NULL DEFAULT 0,
     by_user INTEGER, created_at TEXT NOT NULL
   )`,
+  // cancellations sent through "Verträge hier kündigen" (§ 312k BGB; /kuendigen.html)
+  `CREATE TABLE IF NOT EXISTS contract_cancellations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL,
+    contract TEXT NOT NULL, contract_ref TEXT, kind TEXT NOT NULL, effective TEXT,
+    reason TEXT, lang TEXT, ends_at TEXT, stripe_result TEXT, created_at TEXT NOT NULL
+  )`,
+  'CREATE INDEX IF NOT EXISTS contract_cancellations_email ON contract_cancellations(email, created_at)',
 ];
 
 export async function addMissingColumns(env, columns) {
